@@ -8364,7 +8364,90 @@
       </div>
     </section>
 
-    <!-- FLOWING MENU -->
+    <!-- CURVED MARQUEE SECTION -->
+    <section id="curved-marquee" style="position: relative; width: 100%; height: 240px; overflow: hidden; background: var(--bg-base); display: flex; align-items: center; justify-content: center; z-index: 1; margin: 20px 0;">
+      <svg viewBox="0 0 1440 320" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; min-width: 1200px; display: block; fill: var(--ink); font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 700; text-transform: uppercase; opacity: 0.85;">
+        <defs>
+          <path id="curve-path" d="M -100 220 Q 720 40 1540 220" fill="none" stroke="transparent" />
+          <linearGradient id="fadeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="white" stop-opacity="0" />
+            <stop offset="12%" stop-color="white" stop-opacity="1" />
+            <stop offset="88%" stop-color="white" stop-opacity="1" />
+            <stop offset="100%" stop-color="white" stop-opacity="0" />
+          </linearGradient>
+          <mask id="fadeMask">
+            <rect width="100%" height="100%" fill="url(#fadeGradient)" />
+          </mask>
+        </defs>
+        <!-- Measurement element inside SVG -->
+        <text id="curve-measure" xml:space="preserve" style="opacity: 0; pointer-events: none;" font-size="32" font-weight="700">THREAT RESEARCH • CLOUD SECURITY • AI ENGINEERING • SOFTWARE DEVELOPMENT • </text>
+        
+        <text mask="url(#fadeMask)">
+          <textPath href="#curve-path" id="curve-text-path" xml:space="preserve">
+            <!-- JS will inject tspans -->
+          </textPath>
+        </text>
+      </svg>
+      <script>
+        (function() {
+          const textStr = "THREAT RESEARCH • CLOUD SECURITY • AI ENGINEERING • SOFTWARE DEVELOPMENT • ";
+          const textPath = document.getElementById('curve-text-path');
+          const pathEl = document.getElementById('curve-path');
+          const measureEl = document.getElementById('curve-measure');
+          
+          if (!textPath || !pathEl || !measureEl) return;
+          
+          function initCurvedMarquee() {
+            let textWidth = measureEl.getComputedTextLength();
+            if (!textWidth || textWidth < 100) {
+              textWidth = 2200; 
+            }
+            
+            const pathLength = pathEl.getTotalLength() || 1640;
+            const gap = 90;
+            const spacing = textWidth + gap;
+            const repeats = Math.max(3, Math.ceil(pathLength / spacing) + 2);
+            
+            textPath.innerHTML = '';
+            const tspans = [];
+            for (let i = 0; i < repeats; i++) {
+              const tspan = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+              tspan.textContent = textStr;
+              tspan.setAttribute("x", (i * spacing).toString());
+              textPath.appendChild(tspan);
+              tspans.push(tspan);
+            }
+            
+            let last = performance.now();
+            const velocity = 85; 
+            const maxX = (repeats - 1) * spacing;
+            
+            function tick(now) {
+              const delta = (now - last) / 1000;
+              last = now;
+              const moveBy = velocity * delta;
+              
+              tspans.forEach(tspan => {
+                let x = parseFloat(tspan.getAttribute("x") || "0");
+                x -= moveBy;
+                if (x < -spacing) x = maxX;
+                tspan.setAttribute("x", x.toString());
+              });
+              
+              requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+          }
+          
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(initCurvedMarquee);
+          } else {
+            setTimeout(initCurvedMarquee, 200);
+          }
+        })();
+      </script>
+    </section>
+
     <!-- AREA OF EXPERTISE -->
     <section id="expertise-section">
       <style>
@@ -9036,81 +9119,6 @@
       </div>
     </section>
 
-    <!-- CURVED MARQUEE SECTION -->
-    <section id="curved-marquee" style="position: relative; width: 100%; height: 500px; overflow: hidden; background: var(--bg-base); display: flex; align-items: center; justify-content: center; z-index: 1;">
-      <svg viewBox="0 0 1440 800" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; min-width: 1440px; display: block; fill: var(--ink); font-family: 'Syne', sans-serif; font-size: 64px; font-weight: 700; text-transform: uppercase;">
-        <defs>
-          <path id="curve-path" d="M-100,400 Q720,0 1540,400" fill="none" stroke="transparent" />
-          <linearGradient id="fadeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="white" stop-opacity="0" />
-            <stop offset="12%" stop-color="white" stop-opacity="1" />
-            <stop offset="88%" stop-color="white" stop-opacity="1" />
-            <stop offset="100%" stop-color="white" stop-opacity="0" />
-          </linearGradient>
-          <mask id="fadeMask">
-            <rect width="100%" height="100%" fill="url(#fadeGradient)" />
-          </mask>
-        </defs>
-        <text mask="url(#fadeMask)">
-          <textPath href="#curve-path" id="curve-text-path">
-            <!-- JS will inject tspans -->
-          </textPath>
-        </text>
-      </svg>
-      <script>
-        (function() {
-          const textStr = "THREAT RESEARCH • CLOUD SECURITY • AI ENGINEERING • SOFTWARE DEVELOPMENT • ";
-          const textPath = document.getElementById('curve-text-path');
-          const pathEl = document.getElementById('curve-path');
-          
-          if (!textPath || !pathEl) return;
-          
-          setTimeout(() => {
-            const pathLength = pathEl.getTotalLength();
-            
-            const measure = document.createElementNS("http://www.w3.org/2000/svg", "text");
-            measure.textContent = textStr;
-            measure.setAttribute("style", "font-family: 'Syne', sans-serif; font-size: 64px; font-weight: 700; text-transform: uppercase; visibility: hidden;");
-            document.body.appendChild(measure);
-            const textWidth = measure.getComputedTextLength();
-            document.body.removeChild(measure);
-            
-            const gap = 120;
-            const spacing = textWidth + gap;
-            const repeats = Math.max(3, Math.ceil(pathLength / spacing) + 2);
-            
-            const tspans = [];
-            for(let i=0; i<repeats; i++) {
-              const tspan = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-              tspan.textContent = textStr;
-              tspan.setAttribute("x", (i * spacing).toString());
-              textPath.appendChild(tspan);
-              tspans.push(tspan);
-            }
-            
-            let last = performance.now();
-            const velocity = 150; 
-            const maxX = (repeats - 1) * spacing;
-            
-            function tick(now) {
-              const delta = (now - last) / 1000;
-              last = now;
-              const moveBy = velocity * delta;
-              
-              tspans.forEach(tspan => {
-                let x = parseFloat(tspan.getAttribute("x") || "0");
-                x -= moveBy; 
-                if (x < -spacing) x = maxX;
-                tspan.setAttribute("x", x.toString());
-              });
-              
-              requestAnimationFrame(tick);
-            }
-            requestAnimationFrame(tick);
-          }, 200);
-        })();
-      </script>
-    </section>
 
     <!-- SVG QUOTE SECTION -->
     <section id="dreams-quote" style="padding: 120px 0; display: flex; justify-content: center; align-items: center; background: var(--bg-base);">
