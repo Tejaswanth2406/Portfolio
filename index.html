@@ -6781,11 +6781,64 @@
   inline-size: 1.25em;
   translate: -25% -5%;
 }
-  </style>
+  <!-- Lenis Smooth Scroll Engine -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <style>
+    /* ─── FRAMER DESIGN PRINCIPLES SYSTEM ─── */
+    #framer-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #00d9ff, #ff006e, #ffd60a);
+      z-index: 100005;
+      pointer-events: none;
+      box-shadow: 0 0 12px rgba(0, 217, 255, 0.8);
+      transition: width 0.05s ease-out;
+    }
 
+    .framer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 14px;
+      border-radius: 100px;
+      background: rgba(0, 217, 255, 0.06);
+      border: 1px solid rgba(0, 217, 255, 0.2);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .framer-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      box-shadow: 0 0 8px var(--accent-primary);
+    }
+
+    .exp-card, .manifesto-card, .project-card, .collab-panel, .cert-card-new {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      will-change: transform;
+    }
+
+    .exp-card:hover, .manifesto-card:hover, .project-card:hover, .collab-panel:hover {
+      border-color: rgba(0, 217, 255, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 15px rgba(0, 217, 255, 0.15);
+    }
+  </style>
 </head>
 
 <body>
+  <div id="framer-progress-bar"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- LOADER -->
@@ -9235,6 +9288,29 @@
     window.addEventListener('scroll', () => {
       const maxScroll = Math.max(document.body.scrollHeight - innerHeight, 1);
       if (prog) prog.style.width = (scrollY / maxScroll * 100) + '%';
+    }, { passive: true });
+
+    // Lenis Smooth Scroll Initialization
+    if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        touchMultiplier: 1.8,
+        infinite: false,
+      });
+      function lenisRaf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(lenisRaf);
+      }
+      requestAnimationFrame(lenisRaf);
+    }
+
+    // Scroll Progress Indicator
+    const progressBar = document.getElementById('framer-progress-bar');
+    window.addEventListener('scroll', () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = total > 0 ? (window.scrollY / total) * 100 : 0;
+      if (progressBar) progressBar.style.width = progress + '%';
     }, { passive: true });
 
     let lastY = 0, ticking = false;
