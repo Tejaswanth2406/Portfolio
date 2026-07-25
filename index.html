@@ -6825,71 +6825,6 @@
       box-shadow: 0 0 8px var(--accent-primary);
     }
 
-    /* Framer Background Mesh Grid Overlay */
-    .framer-grid-bg {
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(0, 217, 255, 0.08) 1px, transparent 1px);
-      background-size: 28px 28px;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.5;
-    }
-
-    /* Framer Cursor-Tracking Spotlight Cards */
-    .framer-spotlight-card {
-      position: relative;
-      isolation: isolate;
-    }
-
-    .framer-spotlight-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 217, 255, 0.4), transparent 40%);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      z-index: 3;
-    }
-
-    .framer-spotlight-card:hover::after {
-      opacity: 1;
-    }
-
-    /* Framer Corner Accents */
-    .framer-corner-accents {
-      position: absolute;
-      inset: 12px;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .framer-corner-accents::before {
-      content: '+';
-      position: absolute;
-      top: 0;
-      right: 0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: rgba(0, 217, 255, 0.4);
-    }
-
-    .framer-corner-accents::after {
-      content: '+';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: rgba(0, 217, 255, 0.4);
-    }
-
     .exp-card, .manifesto-card, .project-card, .collab-panel, .cert-card-new {
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
       will-change: transform;
@@ -9384,17 +9319,7 @@
       const total = document.documentElement.scrollHeight - window.innerHeight;
       const progress = total > 0 ? (window.scrollY / total) * 100 : 0;
       if (progressBar) progressBar.style.width = progress + '%';
-    // Framer Dynamic Spotlight Mouse Movement
-    document.querySelectorAll('.exp-card, .manifesto-card, .collab-panel, .cert-card, .project-card').forEach((card) => {
-      card.classList.add('framer-spotlight-card');
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-      });
-    });
+    }, { passive: true });
 
     let lastY = 0, ticking = false;
     window.addEventListener('scroll', () => {
