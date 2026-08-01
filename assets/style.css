@@ -230,6 +230,72 @@ img { display: block; max-width: 100%; }
 .scrapbook-page {
   position: relative;
   padding: clamp(60px, 8vw, 100px) var(--gutter);
+  overflow: visible;
+}
+
+.scrapbook-page:not(.page-hero)::before,
+.scrapbook-page:not(.page-hero)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 34px;
+  background: linear-gradient(180deg, rgba(247, 242, 232, 0.98), rgba(255, 255, 255, 0.92));
+  border: 1px solid rgba(28, 21, 13, 0.06);
+  box-shadow: 0 24px 62px rgba(29, 24, 18, 0.08);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.scrapbook-page:not(.page-hero)::before {
+  transform: translate(-22px, 20px) rotate(-0.75deg);
+  opacity: 0.84;
+}
+
+.scrapbook-page:not(.page-hero)::after {
+  transform: translate(20px, 28px) rotate(0.7deg);
+  opacity: 0.72;
+}
+
+.scrapbook-page:not(.page-hero) .sec-wrap {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 18px 42px rgba(30, 28, 25, 0.08);
+  padding: clamp(48px, 5vw, 72px) var(--gutter);
+}
+
+.scrapbook-page:not(.page-hero) .section-title {
+  position: relative;
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.98);
+  padding: 0 14px;
+  z-index: 3;
+}
+
+.scrapbook-page:not(.page-hero) .section-title::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 90px;
+  height: 18px;
+  background: linear-gradient(135deg, rgba(255, 235, 205, 0.95), rgba(251, 243, 227, 0.9));
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  transform: rotate(-4deg);
+  z-index: -1;
+}
+
+.scrapbook-page:not(.page-hero) .section-eyebrow {
+  position: relative;
+  z-index: 3;
+}
+
+.scrapbook-page:not(.page-hero)::after {
+  background-image: radial-gradient(circle at 15% 30%, rgba(245, 230, 190, 0.24), transparent 34%),
+    radial-gradient(circle at 85% 18%, rgba(241, 243, 246, 0.18), transparent 28%);
 }
 
 /* ════════════════════════════════════════════════════════════════
