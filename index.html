@@ -556,6 +556,21 @@
       overflow: hidden;
     }
 
+    /* REMIX layer: subtle decorative overlay using an external REMIX asset */
+    .remix-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url('./assets/remix-used/juliencalot-visual-artist.png');
+      background-position: 75% 10%;
+      background-repeat: no-repeat;
+      background-size: 40vw;
+      opacity: 0.06;
+      mix-blend-mode: multiply;
+      transform: translateZ(0);
+    }
+
     .hero-content {
       padding-top: 100px;
     }
@@ -7014,7 +7029,7 @@
           <!-- Fortinet -->
           <div class="philo-block rv">
             <div class="philo-img-wrap">
-              <img src="./assets/blue-rider.jpg" alt="Fortinet Certified Associate" class="philo-img asset-cover" style="mix-blend-mode: normal; filter: none; object-fit: contain;">
+              <img src="./assets/Fortinet_new (2).png" alt="Fortinet Certified Associate" class="philo-img asset-cover" style="mix-blend-mode: normal; filter: none; object-fit: contain;">
             </div>
             <div class="philo-text">
               <h3>Fortinet<br><em>Certified Associate</em></h3>
@@ -8260,7 +8275,7 @@
             <a href="#" class="cert-thumb-link"><img class="cert-thumb cert-showcase-thumb" src="./assets/Ultimate%20cloud%20security%20Challenge.png" data-full="./assets/Ultimate%20cloud%20security%20Challenge.png" alt="Cloud Security Championship" loading="lazy" decoding="async"></a>
             <a href="#" class="cert-thumb-link"><img class="cert-thumb cert-showcase-thumb" src="./assets/THE%20BIG%20IAM.png" data-full="./assets/THE%20BIG%20IAM.png" alt="BigIAM Challenge" loading="lazy" decoding="async"></a>
             <a href="#" class="cert-thumb-link"><img class="cert-thumb cert-showcase-thumb" src="./assets/ANTHROPIC%20MCP%20CERTIFICATION.jpg" data-full="./assets/ANTHROPIC%20MCP%20CERTIFICATION.jpg" alt="Anthropic MCP" loading="lazy" decoding="async"></a>
-            <a href="#" class="cert-thumb-link"><img class="cert-thumb cert-showcase-thumb" src="./assets/blue-rider.jpg" data-full="./assets/blue-rider.jpg" alt="Fortinet Certified" loading="lazy" decoding="async"></a>
+            <a href="#" class="cert-thumb-link"><img class="cert-thumb cert-showcase-thumb" src="./assets/Fortinet_new (2).png" data-full="./assets/Fortinet_new (2).png" alt="Fortinet Certified" loading="lazy" decoding="async"></a>
             <a href="#" class="cert-thumb-link"><img class="cert-thumb cert-showcase-thumb" src="./assets/OCI%20Certified%20assocaite.png" data-full="./assets/OCI%20Certified%20assocaite.png" alt="Oracle OCI" loading="lazy" decoding="async"></a>
             <a href="#" class="cert-thumb-link"><img class="cert-thumb cert-showcase-thumb" src="./assets/blue-opera-house.jpg" data-full="./assets/blue-opera-house.jpg" alt="Cisco Ethical Hacker" loading="lazy" decoding="async"></a>
             <a href="#" class="cert-thumb-link"><img class="cert-thumb cert-showcase-thumb" src="./assets/blue-courthouse.jpg" data-full="./assets/blue-courthouse.jpg" alt="Google ADS Creative" loading="lazy" decoding="async"></a>
@@ -8812,7 +8827,7 @@
         <p class="section-body rv" style="margin-bottom:48px;">A rotating showcase of projects, certifications, and hackathon moments.</p>
         <div class="gallery-stage" aria-label="3D photo carousel" id="galleryStage">
           <div class="gallery-cylinder" id="galleryCylinder">
-            <div class="gallery-face" style="--i:0"><img src="./assets/blue-rider.jpg" alt="Fortinet Certification" loading="lazy"></div>
+            <div class="gallery-face" style="--i:0"><img src="./assets/Fortinet_new (2).png" alt="Fortinet Certification" loading="lazy"></div>
             <div class="gallery-face" style="--i:1"><img src="./assets/ANTHROPIC%20MCP%20CERTIFICATION.jpg" alt="Anthropic MCP Certification" loading="lazy"></div>
             <div class="gallery-face" style="--i:2"><img src="./assets/OCI%20Certified%20assocaite.png" alt="Oracle OCI Certification" loading="lazy"></div>
             <div class="gallery-face" style="--i:3"><img src="./assets/THE%20CLOUD%20HUNTING%20GAMES.png" alt="Cloud Hunting Games" loading="lazy"></div>
@@ -9551,6 +9566,12 @@
     })();
 
   </script>
+  <!-- REMIX/Framer runtime: juliencalot (loaded from jsDelivr) -->
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/moussamamadou/juliencalot-public@1ff4fde4ddab8d19b7758497ab700e3dac25e99f/components.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/moussamamadou/juliencalot-public@1ff4fde4ddab8d19b7758497ab700e3dac25e99f/common.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/moussamamadou/juliencalot-public@1ff4fde4ddab8d19b7758497ab700e3dac25e99f/managers.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/moussamamadou/juliencalot-public@1ff4fde4ddab8d19b7758497ab700e3dac25e99f/vendor.js">
+  <script type="module" src="https://cdn.jsdelivr.net/gh/moussamamadou/juliencalot-public@1ff4fde4ddab8d19b7758497ab700e3dac25e99f/main.js"></script>
 </body>
 
 </html>
