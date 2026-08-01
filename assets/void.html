@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSTI Engine — Computational Space Theory of Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#e8e6de;
+    --paper-2:#f6f5f0;
+    --ink:#111110;
+    --ink-soft:#3d3c38;
+    --gray:#84837a;
+    --line:#c7c5ba;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  ::selection{background:var(--ink); color:var(--paper);}
+  a{color:inherit;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 40px;}
+
+  /* grain */
+  .grain-fixed{position:fixed; inset:0; pointer-events:none; z-index:998; opacity:.55; mix-blend-mode:multiply;}
+
+  /* thin halftone register band at very top */
+  .hairline-top{
+    height:42px; background:var(--ink); position:relative; overflow:hidden;
+  }
+  .hairline-top::before{
+    content:""; position:absolute; inset:0;
+    background-image:radial-gradient(circle, var(--paper) 1.4px, transparent 1.6px);
+    background-size:8px 8px;
+    -webkit-mask-image:linear-gradient(90deg, black 0%, black 30%, transparent 78%);
+            mask-image:linear-gradient(90deg, black 0%, black 30%, transparent 78%);
+  }
+
+  /* nav */
+  nav{display:flex; justify-content:space-between; align-items:center; padding:22px 40px 0;}
+  .mark{font-family:'Anton', sans-serif; font-size:19px; letter-spacing:.01em;}
+  .mark span{color:var(--gray); font-family:'JetBrains Mono', monospace; font-size:12px; font-weight:400; letter-spacing:.08em;}
+  .navlink{font-family:'JetBrains Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:.1em; text-decoration:none; border-bottom:1px solid var(--ink); padding-bottom:2px;}
+
+  /* hero */
+  .hero{padding:38px 0 0;}
+  .eyebrow{font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--gray); margin-bottom:14px;}
+  h1.headline{
+    font-family:'Anton', sans-serif; font-weight:400; text-transform:uppercase;
+    line-height:.86; letter-spacing:-.005em;
+    font-size:clamp(58px, 12vw, 158px);
+  }
+  h1.headline .isa{
+    font-family:'Space Grotesk', sans-serif; font-style:italic; font-weight:500;
+    font-size:.28em; letter-spacing:.01em; color:var(--ink-soft);
+    margin-right:.22em;
+  }
+
+  .hero-lower{
+    display:grid; grid-template-columns:1fr auto; gap:40px;
+    margin-top:38px; padding-bottom:34px; align-items:end;
+  }
+  .tagline{
+    font-family:'Anton', sans-serif; font-size:23px; text-transform:uppercase;
+    line-height:1.24; text-align:justify; max-width:300px;
+  }
+  .tagline span{display:block;}
+  .metarow{font-family:'JetBrains Mono', monospace; font-size:13px; display:flex; gap:44px;}
+  .metarow div{line-height:1.7;}
+  .metarow b{display:block; color:var(--ink); font-weight:700; letter-spacing:.02em;}
+  .metarow em{font-style:normal; color:var(--gray);}
+
+  /* hero graphic */
+  .hero-graphic{padding:6px 0 10px; text-align:center;}
+  .hero-graphic svg{width:100%; max-width:760px; height:auto; display:block; margin:0 auto;}
+  .orb-caption{
+    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--gray); text-align:center; margin-top:14px;
+  }
+
+  /* sections */
+  .section{padding:84px 0; border-top:1px solid var(--line);}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:44px; gap:24px; flex-wrap:wrap;}
+  .section-title{font-family:'Anton', sans-serif; font-size:clamp(28px,4.6vw,48px); text-transform:uppercase; line-height:.95;}
+  .section-num{font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--gray);}
+
+  .layer-list{border-top:1px solid var(--line);}
+  .layer-row{display:grid; grid-template-columns:64px 1fr 1.3fr; gap:24px; padding:20px 0; border-bottom:1px solid var(--line); align-items:baseline;}
+  .layer-row .num{font-family:'JetBrains Mono', monospace; color:var(--gray); font-size:13px;}
+  .layer-row .name{font-family:'Anton', sans-serif; font-size:19px; text-transform:uppercase;}
+  .layer-row .role{font-size:15px; color:var(--ink-soft); line-height:1.5;}
+
+  .flow{font-family:'JetBrains Mono', monospace; font-size:13px; line-height:1.85; padding:0; white-space:pre; overflow-x:auto; color:var(--ink-soft); border-top:1px solid var(--line); padding-top:32px;}
+
+  .code-grid{display:grid; grid-template-columns:1fr 1fr;}
+  .code-card{padding:0 32px 0 0;}
+  .code-card + .code-card{padding:0 0 0 32px; border-left:1px solid var(--line);}
+  .code-card h4{font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gray); margin-bottom:16px;}
+  pre{font-family:'JetBrains Mono', monospace; font-size:13.5px; line-height:1.75; color:var(--ink);}
+  pre .cm{color:var(--gray);}
+
+  .metrics{display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--ink); border-bottom:1px solid var(--ink);}
+  .metric{padding:24px 18px; border-left:1px solid var(--line);}
+  .metric:first-child{border-left:none;}
+  .metric .v{font-family:'Anton', sans-serif; font-size:14px; text-transform:uppercase;}
+  .metric .l{font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--gray); margin-top:6px;}
+
+  .quote-section{padding:100px 0;}
+  .quote{font-family:'Anton', sans-serif; text-transform:uppercase; font-size:clamp(30px,6vw,64px); line-height:.98; max-width:840px;}
+  .quote .isa{font-family:'Space Grotesk', sans-serif; font-style:italic; font-weight:500; font-size:.4em; color:var(--ink-soft); margin:0 .1em;}
+
+  footer{border-top:1px solid var(--ink); padding:30px 0 50px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  footer .f-left{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--gray);}
+  footer .f-right{font-family:'JetBrains Mono', monospace; font-size:12px; display:flex; gap:24px;}
+  footer a{text-decoration:none; border-bottom:1px solid var(--ink);}
+
+  /* projects showcase grid */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:24px;
+    padding:60px 0;
+  }
+  .project-card{
+    position:relative;
+    height:340px;
+    border-radius:6px;
+    overflow:hidden;
+    cursor:pointer;
+    border:1px solid var(--line);
+    transition:all 0.3s ease;
+  }
+  .project-card:hover{
+    border-color:var(--ink);
+    box-shadow:0 8px 28px rgba(17,17,16,0.15);
+    transform:translateY(-4px);
+  }
+  .project-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    transition:transform 0.4s ease;
+  }
+  .project-card:hover img{
+    transform:scale(1.06);
+  }
+  .project-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg, rgba(17,17,16,0.85) 0%, rgba(61,60,56,0.85) 100%);
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:24px;
+    opacity:0;
+    transition:opacity 0.3s ease;
+  }
+  .project-card:hover .project-overlay{
+    opacity:1;
+  }
+  .project-name{
+    font-family:'Anton', sans-serif;
+    font-size:20px;
+    text-transform:uppercase;
+    color:var(--paper);
+    margin-bottom:8px;
+    letter-spacing:0.02em;
+  }
+  .project-desc{
+    font-size:13px;
+    color:var(--paper);
+    line-height:1.4;
+    margin-bottom:14px;
+    opacity:0.9;
+  }
+  .project-links{
+    display:flex;
+    gap:10px;
+  }
+  .project-link{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    padding:7px 12px;
+    border-radius:3px;
+    border:1px solid var(--paper);
+    color:var(--paper);
+    text-decoration:none;
+    transition:all 0.2s ease;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+  .project-link:hover{
+    background:var(--paper);
+    color:var(--ink);
+  }
+
+  @media (max-width:760px){
+    .wrap{padding:0 22px;}
+    nav{padding:20px 22px 0;}
+    .hero-lower{grid-template-columns:1fr; gap:26px;}
+    .tagline{max-width:none;}
+    .metarow{gap:32px;}
+    .layer-row{grid-template-columns:36px 1fr;}
+    .layer-row .role{grid-column:1/-1;}
+    .code-grid{grid-template-columns:1fr; gap:28px;}
+    .code-card + .code-card{padding:0; border-left:none; border-top:1px solid var(--line); padding-top:28px;}
+    .metrics{grid-template-columns:repeat(2,1fr);}
+    .metric{border-left:none; border-top:1px solid var(--line);}
+    .projects-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <filter id="pagegrain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0"/>
+  </filter>
+</svg>
+<div class="grain-fixed" style="filter:url(#pagegrain);"></div>
+
+<div class="hairline-top"></div>
+
+<nav>
+  <div class="mark">CSTI <span>· ENGINE</span></div>
+  <a class="navlink" href="https://github.com/Tejaswanth2406/VOID.git">Source ↗</a>
+</nav>
+
+<div class="wrap hero">
+  <div class="eyebrow">Frontier cognitive architecture — Python</div>
+  <h1 class="headline">COGNITION<br><span class="isa">is a</span>SPACE</h1>
+
+  <div class="hero-lower">
+    <p class="tagline">
+      <span>It grows</span>
+      <span>with every</span>
+      <span>question asked.</span>
+    </p>
+    <div class="metarow">
+      <div><b>V1.0</b><em>python 3.10+</em></div>
+      <div><b>8 layers</b><em>MIT license</em></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap hero-graphic">
+  <svg id="orb" viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="orb-caption">Cognitive space — density rises toward the point of insight</div>
+</div>
+
+<section class="section wrap" id="layers">
+  <div class="section-head">
+    <div class="section-title">The Eight Layers</div>
+    <div class="section-num">01 / Architecture</div>
+  </div>
+  <div class="layer-list">
+    <div class="layer-row"><div class="num">01</div><div class="name">Memory Space</div><div class="role">Persistent knowledge graph with weighted concept nodes.</div></div>
+    <div class="layer-row"><div class="num">02</div><div class="name">Simulation Layer</div><div class="role">Generates hypotheses and counterfactual futures.</div></div>
+    <div class="layer-row"><div class="num">03</div><div class="name">Reflection Layer</div><div class="role">Self-models the reasoning process as it unfolds.</div></div>
+    <div class="layer-row"><div class="num">04</div><div class="name">Dimension Engine</div><div class="role">Creates new representational dimensions on demand.</div></div>
+    <div class="layer-row"><div class="num">05</div><div class="name">Meta&#8209;Reasoner</div><div class="role">Reasons about which reasoning strategy to use.</div></div>
+    <div class="layer-row"><div class="num">06</div><div class="name">Reality Verifier</div><div class="role">Tests generated models against grounded fact.</div></div>
+    <div class="layer-row"><div class="num">07</div><div class="name">Coherence Filter</div><div class="role">Eliminates self-contradictions — cognitive black holes.</div></div>
+    <div class="layer-row"><div class="num">08</div><div class="name">Meaning Synthesizer</div><div class="role">Compresses insight into high-density meaning.</div></div>
+  </div>
+</section>
+
+<section class="section wrap" id="flow">
+  <div class="section-head">
+    <div class="section-title">How a Query Moves</div>
+    <div class="section-num">02 / Flow</div>
+  </div>
+  <div class="flow">Input
+  ↓
+Cognitive Space Initializer
+  ↓
+┌─────────────────────────────────────────┐
+│               COGNITIVE SPACE            │
+│                                           │
+│   Memory Layer     ↔   Concept Graph     │
+│        ↕                    ↕            │
+│   Simulation Layer  ↔  Reflection Layer  │
+│        ↕                    ↕            │
+│   Dimension Engine  ↔  Meta-Reasoner     │
+│        ↕                    ↕            │
+│   Reality Verifier  ↔  Coherence Filter  │
+└─────────────────────────────────────────┘
+  ↓
+Meaning Synthesizer
+  ↓
+Output + Cognitive Space Expansion Report</div>
+</section>
+
+<section class="section wrap" id="run">
+  <div class="section-head">
+    <div class="section-title">Install &amp; Run</div>
+    <div class="section-num">03 / Usage</div>
+  </div>
+  <div class="code-grid">
+    <div class="code-card">
+      <h4>Setup</h4>
+      <pre><span class="cm"># install dependencies</span>
+pip install -r requirements.txt
+
+<span class="cm"># set your api key</span>
+export ANTHROPIC_API_KEY=your_key_here</pre>
+    </div>
+    <div class="code-card">
+      <h4>Run</h4>
+      <pre><span class="cm"># interactive repl</span>
+python main.py
+
+<span class="cm"># single query</span>
+python main.py --query "What is causality?"
+
+<span class="cm"># full expansion mode</span>
+python main.py --query "..." --mode full
+
+<span class="cm"># benchmark space growth</span>
+python main.py --benchmark</pre>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="metrics">
+    <div class="metric"><div class="v">cognitive_volume</div><div class="l">total representational nodes</div></div>
+    <div class="metric"><div class="v">dimension_count</div><div class="l">active reasoning dimensions</div></div>
+    <div class="metric"><div class="v">coherence_score</div><div class="l">internal consistency</div></div>
+    <div class="metric"><div class="v">reality_fidelity</div><div class="l">grounding accuracy</div></div>
+    <div class="metric"><div class="v">meaning_density</div><div class="l">significance / structure</div></div>
+  </div>
+</div>
+
+<section class="quote-section wrap">
+  <div class="quote">Coherence<span class="isa">is the key</span>to meaning.</div>
+</section>
+
+<section class="section wrap" id="projects">
+  <div class="section-head">
+    <div class="section-title">Related Architectures</div>
+    <div class="section-num">04 / Ecosystem</div>
+  </div>
+  <div class="projects-grid">
+    <!-- VOID -->
+    <div class="project-card" onclick="location.href='void.html'">
+      <img src="void.png" alt="VOID - CSTI Engine" loading="lazy">
+      <div class="project-overlay">
+        <div class="project-name">VOID</div>
+        <div class="project-desc">Computational Space Theory of Intelligence — 8-layer cognitive engine exploring meaning synthesis.</div>
+        <div class="project-links">
+          <a href="void.html" class="project-link" onclick="event.stopPropagation()">View</a>
+          <a href="https://github.com/Tejaswanth2406/VOID" class="project-link" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- GEOFUSION -->
+    <div class="project-card" onclick="location.href='geofusion.html'">
+      <img src="geofusion.png" alt="GEOFUSION - Geospatial Analysis" loading="lazy">
+      <div class="project-overlay">
+        <div class="project-name">GEOFUSION</div>
+        <div class="project-desc">Advanced geospatial data fusion and multi-modal analysis for location intelligence.</div>
+        <div class="project-links">
+          <a href="geofusion.html" class="project-link" onclick="event.stopPropagation()">View</a>
+          <a href="https://github.com/Tejaswanth2406/geofusion" class="project-link" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- OMEGA -->
+    <div class="project-card" onclick="location.href='omega.html'">
+      <img src="omega.png" alt="OMEGA - Cognitive Architecture" loading="lazy">
+      <div class="project-overlay">
+        <div class="project-name">OMEGA</div>
+        <div class="project-desc">12-layer self-evolving cognitive organism that models, benchmarks, and rewrites itself.</div>
+        <div class="project-links">
+          <a href="omega.html" class="project-link" onclick="event.stopPropagation()">View</a>
+          <a href="https://github.com/Tejaswanth2406/OMEGA" class="project-link" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="f-left">CSTI ENGINE — COMPUTATIONAL SPACE THEORY OF INTELLIGENCE · © 2026</div>
+  <div class="f-right">
+    <a href="https://github.com/Tejaswanth2406/VOID.git">GITHUB</a>
+    <a href="https://github.com/Tejaswanth2406/VOID.git">README</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const svg = document.getElementById('orb');
+  const ns = "http://www.w3.org/2000/svg";
+  const cx = 450, cy = 300, r = 205;
+
+  // solid backdrop circle
+  const circle = document.createElementNS(ns, "circle");
+  circle.setAttribute("cx", cx); circle.setAttribute("cy", cy); circle.setAttribute("r", r);
+  circle.setAttribute("fill", "#111110");
+  svg.appendChild(circle);
+
+  // small satellite ring, echoes the "O" motif
+  const ring = document.createElementNS(ns, "circle");
+  ring.setAttribute("cx", 745); ring.setAttribute("cy", 118); ring.setAttribute("r", 13);
+  ring.setAttribute("fill", "none"); ring.setAttribute("stroke", "#111110"); ring.setAttribute("stroke-width", "2.5");
+  svg.appendChild(ring);
+  const ringDot = document.createElementNS(ns, "circle");
+  ringDot.setAttribute("cx", 745); ringDot.setAttribute("cy", 118); ringDot.setAttribute("r", 3.4);
+  ringDot.setAttribute("fill", "#111110");
+  svg.appendChild(ringDot);
+
+  // jagged skyline points [x,y] — hand-tuned, tallest peak roughly centered
+  const pts = [[0,470],[55,395],[95,430],[140,340],[185,395],[230,300],[270,345],
+               [320,230],[355,270],[390,150],[412,190],[432,95],[450,40],[470,110],
+               [492,75],[520,175],[560,100],[600,205],[640,150],[680,240],[720,175],
+               [760,265],[800,210],[845,320],[900,380]];
+
+  function ridgeY(x){
+    for(let i=0;i<pts.length-1;i++){
+      const [x1,y1]=pts[i], [x2,y2]=pts[i+1];
+      if(x>=x1 && x<=x2){ const t=(x-x1)/(x2-x1); return y1+t*(y2-y1); }
+    }
+    return pts[pts.length-1][1];
+  }
+
+  // build path string
+  let d = "M0,470 ";
+  for(let i=1;i<pts.length;i++){ d += `L${pts[i][0]},${pts[i][1]} `; }
+  d += "L900,620 L0,620 Z";
+
+  const mountainId = "mtnPath";
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("id", mountainId);
+  path.setAttribute("d", d);
+  path.setAttribute("fill", "#e8e6de");
+  svg.appendChild(path);
+
+  // halftone shading dots inside the mountain, denser/larger with depth below ridge
+  const g = document.createElementNS(ns, "g");
+  svg.appendChild(g);
+  const frag = document.createDocumentFragment();
+
+  for(let x=2; x<=898; x+=7){
+    const ry = ridgeY(x);
+    for(let y=Math.max(40,ry); y<=616; y+=8){
+      const depth = y - ry;
+      if(depth < 10) continue; // clean bright rim near the ridge line
+      const t = Math.min(depth/230, 1);
+      const shade = 0.5 + 0.5*Math.sin(x*0.045 + y*0.006);
+      const prob = 0.035 + t*0.5*shade;
+      if(Math.random() < prob){
+        const dot = document.createElementNS(ns, "circle");
+        dot.setAttribute("cx", x + (Math.random()-0.5)*3);
+        dot.setAttribute("cy", y + (Math.random()-0.5)*3);
+        dot.setAttribute("r", 1 + t*1.5);
+        dot.setAttribute("fill", "#111110");
+        dot.setAttribute("opacity", (0.28 + t*0.4*shade).toFixed(2));
+        frag.appendChild(dot);
+      }
+    }
+  }
+  g.appendChild(frag);
+})();
+</script>
+
+</body>
+</html>
