@@ -666,7 +666,7 @@ Claude finished the response
     <!-- ============ PUZZLE CHALLENGE: 3 CLUES PROGRESSION ============ -->
     <div class="puzzle-section" id="puzzleSection">
       <!-- Clue progression boxes -->
-      <div class="clue-box" id="clue1Box">
+      <div class="clue-box is-visible" id="clue1Box">
         <div class="clue-number">CLUE · 001</div>
         <div class="clue-text">I mark the threshold where one year falls away and another awakens. I am both an ending and a beginning, a mirror reflecting past and future simultaneously. The Romans honored me with a god who watches both directions at once.</div>
       </div>
@@ -685,14 +685,6 @@ Claude finished the response
       <div class="puzzle-nav" id="puzzleNav">
         <button class="puzzle-btn" id="puzzleNextBtn" type="button">Reveal Next Clue</button>
       </div>
-
-      <script>
-      // Force show first clue immediately
-      (function(){
-        var clue1 = document.getElementById('clue1Box');
-        if (clue1) clue1.classList.add('is-visible');
-      })();
-      </script>
 
       <!-- Final question & answer section (appears after all clues) -->
       <div class="puzzle-final" id="puzzleFinal">
@@ -1653,5 +1645,132 @@ window.addEventListener('DOMContentLoaded', function(){
   }
 });
 </script>
+
+<!-- ============ PUZZLE PROGRESSION SCRIPT (at end so all DOM elements exist) ============ -->
+<script>
+(function(){
+  try {
+    var clueIndex = 0;
+    var clueBoxes = [
+      document.getElementById('clue1Box'),
+      document.getElementById('clue2Box'),
+      document.getElementById('clue3Box')
+    ];
+    var puzzleFinal = document.getElementById('puzzleFinal');
+    var puzzleNextBtn = document.getElementById('puzzleNextBtn');
+    var puzzleAnswerForm = document.getElementById('puzzleAnswerForm');
+    var puzzleAnswerInput = document.getElementById('puzzleAnswer');
+    var puzzleSection = document.getElementById('puzzleSection');
+    var lockForm = document.getElementById('lockForm');
+    
+    // Handle button clicks
+    if (puzzleNextBtn) {
+      puzzleNextBtn.addEventListener('click', function(){
+        try {
+          // Hide current clue
+          if (clueIndex < 3 && clueBoxes[clueIndex]) {
+            clueBoxes[clueIndex].classList.remove('is-visible');
+          }
+          clueIndex++;
+          
+          if (clueIndex < 3) {
+            // Show next clue
+            if (clueBoxes[clueIndex]) {
+              clueBoxes[clueIndex].classList.add('is-visible');
+            }
+          } else {
+            // All clues shown, reveal final answer
+            puzzleNextBtn.style.display = 'none';
+            if (puzzleFinal) {
+              puzzleFinal.classList.add('is-visible');
+            }
+          }
+        } catch(e) {
+          console.error('Error in button click handler:', e.message);
+        }
+      });
+    }
+    
+    // Handle puzzle answer form submission
+    if (puzzleAnswerForm) {
+      puzzleAnswerForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        var answer = puzzleAnswerInput.value.trim().toUpperCase();
+        
+        // Accept "JANUARY" or common variations
+        if (answer === 'JANUARY' || answer === 'JAN'){
+          // Answer is correct
+          puzzleSection.classList.add('puzzle-hidden');
+          if (lockForm) {
+            lockForm.style.display = 'flex';
+          }
+          // Focus password field if it exists
+          var pwInput = document.getElementById('pw');
+          if (pwInput) {
+            setTimeout(function(){ pwInput.focus(); }, 500);
+          }
+        } else {
+          // Answer is incorrect
+          puzzleAnswerInput.value = '';
+          var errDiv = document.getElementById('puzzleAnswerErr');
+          if (errDiv) {
+            errDiv.textContent = 'Incorrect answer — re-read the clues carefully';
+          }
+          puzzleAnswerInput.focus();
+        }
+      });
+      
+      // Allow Enter key to submit
+      if (puzzleAnswerInput) {
+        puzzleAnswerInput.addEventListener('keypress', function(e){
+          if (e.key === 'Enter') {
+            puzzleAnswerForm.dispatchEvent(new Event('submit', { bubbles: true }));
+          }
+        });
+      }
+    }
+    
+    // Handle password form submission
+    var pwInput = document.getElementById('pw');
+    if (lockForm && pwInput) {
+      lockForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        var value = pwInput.value.trim();
+        if (value === 'JANUARY'){
+          // Correct password
+          var lockScreen = document.querySelector('[class*="auth-section"]') || document.getElementById('puzzleSection').parentElement;
+          var vaultContent = document.getElementById('vaultContent');
+          
+          // Hide auth section, show vault
+          if (lockForm) lockForm.style.display = 'none';
+          if (vaultContent) {
+            vaultContent.classList.add('is-visible');
+          }
+          
+          pwInput.value = '';
+        } else {
+          // Incorrect password
+          var errDiv = document.getElementById('lockErr');
+          if (errDiv) {
+            errDiv.textContent = 'Incorrect code — try again';
+          }
+          pwInput.value = '';
+          pwInput.focus();
+        }
+      });
+      
+      // Allow Enter key to submit password form
+      pwInput.addEventListener('keypress', function(e){
+        if (e.key === 'Enter') {
+          lockForm.dispatchEvent(new Event('submit', { bubbles: true }));
+        }
+      });
+    }
+  } catch(e) {
+    console.error('Error initializing puzzle script:', e.message);
+  }
+})();
+</script>
+
 </body>
 </html>
