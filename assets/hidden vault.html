@@ -118,11 +118,13 @@ Claude finished the response
     max-width: 520px;
     opacity:0;
     transform: translateY(8px);
+    pointer-events:none;
     transition: opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1);
   }
   .clue-box.is-visible{
     opacity:1;
     transform: translateY(0);
+    pointer-events:auto;
   }
   .clue-number{
     font-family:'IBM Plex Mono', monospace;
@@ -1440,9 +1442,11 @@ Claude finished the response
   var puzzleAnswerErr = document.getElementById('puzzleAnswerErr');
   var puzzleInputField = document.querySelector('.puzzle-input-field');
 
-  // Show first clue immediately
-  function showClue(index){
-    if (index < 3){
+  function showOnlyClue(index){
+    // Hide all clues
+    clueBoxes.forEach(function(clue){ clue.classList.remove('is-visible'); });
+    // Show only the specified clue
+    if (index >= 0 && index < 3){
       clueBoxes[index].classList.add('is-visible');
       currentClueIndex = index;
     }
@@ -1451,9 +1455,10 @@ Claude finished the response
   function advanceClue(){
     currentClueIndex++;
     if (currentClueIndex < 3){
-      showClue(currentClueIndex);
+      showOnlyClue(currentClueIndex);
     } else {
       // All clues revealed, show final answer section
+      clueBoxes.forEach(function(clue){ clue.classList.remove('is-visible'); });
       clueNextBtn.style.display = 'none';
       puzzleFinal.classList.add('is-visible');
       setTimeout(function(){ puzzleAnswerInput.focus(); }, 500);
@@ -1461,7 +1466,7 @@ Claude finished the response
   }
 
   // Initialize: show first clue
-  showClue(0);
+  showOnlyClue(0);
   clueNextBtn.addEventListener('click', advanceClue);
 
   // Handle puzzle answer submission
@@ -1610,9 +1615,8 @@ Claude finished the response
     puzzleInputField.classList.remove('is-error');
     clueNextBtn.style.display = 'block';
     
-    // Reset clue visibility
-    clueBoxes.forEach(function(clue){ clue.classList.remove('is-visible'); });
-    showClue(0);
+    // Reset clue visibility - hide all, show only first
+    showOnlyClue(0);
     
     setTimeout(function(){ clueNextBtn.focus(); }, 400);
   });
