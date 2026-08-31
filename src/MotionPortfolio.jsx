@@ -1247,7 +1247,7 @@ function ExclusiveArchivesSection() {
     {
       title: "Hidden Vault",
       description: "Exclusive research, unreleased projects, and experimental work",
-      href: "hidden vault.html",
+      href: "publications.html",
       icon: "🔐",
     },
     {
@@ -1384,7 +1384,7 @@ function ExploreMoreSection() {
     {
       title: "Hidden Vault",
       description: "Exclusive content",
-      href: "hidden vault.html",
+      href: "publications.html",
     },
     {
       title: "GitHub",
@@ -1599,7 +1599,9 @@ export default function MotionPortfolio() {
   // Lenis smooth scroll
   useEffect(() => {
     if (!ready) return
+    let isMounted = true
     import("lenis").then(({ default: Lenis }) => {
+      if (!isMounted) return
       const lenis = new Lenis({
         duration: 1.2,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -1611,12 +1613,13 @@ export default function MotionPortfolio() {
 
       gsap.ticker.add((time) => lenis.raf(time * 1000))
       gsap.ticker.lagSmoothing(0)
-
-      return () => {
-        lenis.destroy()
-        gsap.ticker.remove((time) => lenis.raf(time * 1000))
-      }
     })
+    return () => {
+      isMounted = false
+      if (lenisRef.current) {
+        lenisRef.current.destroy()
+      }
+    }
   }, [ready])
 
   return (

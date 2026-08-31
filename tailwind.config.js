@@ -30,6 +30,10 @@ export default {
         "card-foreground": "#ffffff",
         paper: "#0a0a0a",
         dark: "#000000",
+        "text-primary": "#ffffff",
+        "text-secondary": "rgba(255,255,255,0.6)",
+        "text-tertiary": "rgba(255,255,255,0.4)",
+        cyan: "#00d9ff",
         accent: {
           DEFAULT: "rgba(255,255,255,0.08)",
           foreground: "#ffffff",

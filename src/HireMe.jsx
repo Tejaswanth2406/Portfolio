@@ -124,11 +124,17 @@ export default function HireMe() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
+    let throttleTimer = null;
     const handleMouseMove = (e) => {
+      if (throttleTimer) return;
       setMousePos({ x: e.clientX, y: e.clientY });
+      throttleTimer = setTimeout(() => { throttleTimer = null; }, 50);
     };
     window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      if (throttleTimer) clearTimeout(throttleTimer);
+    };
   }, []);
 
   const handleSubmit = async (e) => {
@@ -300,7 +306,7 @@ export default function HireMe() {
           {/* Contact Form */}
           <Reveal delay={0.3} className="mt-8 p-8 lg:p-12 bg-card bg-opacity-30 border border-cyan border-opacity-10 rounded-xl backdrop-blur-sm">
             <h3 className="font-display text-3xl mb-8">Quick Message</h3>
-            <form onSubmit={handleSubmit} action="https://formspree.io/f/tejaswanthsurisetty@gmail.com" method="POST">
+            <form onSubmit={handleSubmit} action="https://formspree.io/f/meozdwjb" method="POST">
               <div className="mb-6 flex flex-col gap-2">
                 <label className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-60">Your Name</label>
                 <input type="text" name="name" required placeholder="Enter your name" className="bg-transparent border-b border-cyan border-opacity-20 py-3 text-text-primary font-serif text-lg outline-none transition-colors focus:border-cyan focus:border-opacity-60 placeholder-text-secondary placeholder-opacity-50" />

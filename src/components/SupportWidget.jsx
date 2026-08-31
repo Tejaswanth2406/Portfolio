@@ -131,7 +131,7 @@ export default function SupportWidget() {
   }, [])
 
   useEffect(() => {
-    if (!window.ethereum) return
+    if (typeof window === 'undefined' || !window.ethereum) return
     window.ethereum.request({ method: "eth_chainId" }).then(setChainId).catch(() => {})
     window.ethereum.request({ method: "eth_accounts" }).then((accs) => {
       if (accs?.[0]) setAccount(accs[0])
@@ -139,11 +139,15 @@ export default function SupportWidget() {
 
     const onAccounts = (accs) => setAccount(accs[0] || null)
     const onChain = (id) => setChainId(id)
-    window.ethereum.on?.("accountsChanged", onAccounts)
-    window.ethereum.on?.("chainChanged", onChain)
+    if (window.ethereum.on) {
+      window.ethereum.on("accountsChanged", onAccounts)
+      window.ethereum.on("chainChanged", onChain)
+    }
     return () => {
-      window.ethereum.removeListener?.("accountsChanged", onAccounts)
-      window.ethereum.removeListener?.("chainChanged", onChain)
+      if (window.ethereum && window.ethereum.removeListener) {
+        window.ethereum.removeListener("accountsChanged", onAccounts)
+        window.ethereum.removeListener("chainChanged", onChain)
+      }
     }
   }, [])
 

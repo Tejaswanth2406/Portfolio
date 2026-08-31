@@ -629,16 +629,16 @@
     <form class="login-panel" id="vaultLogin" autocomplete="off">
       <p class="login-kicker">Restricted Access</p>
       <h1 class="login-title">Enter the vault.</h1>
-      <p class="login-copy">This page needs a username and password before the hidden notes open.</p>
+      <p class="login-copy">Open this page from the Research Publications page, then provide both access factors before the hidden notes open.</p>
 
       <div class="login-field">
         <label for="vaultUsername">Username</label>
-        <input id="vaultUsername" name="username" type="text" autocomplete="username" required />
+        <input id="vaultUsername" name="username" type="text" autocomplete="username" maxlength="32" pattern="[A-Za-z0-9._-]+" required />
       </div>
 
       <div class="login-field">
         <label for="vaultPassword">Password</label>
-        <input id="vaultPassword" name="password" type="password" autocomplete="current-password" required />
+        <input id="vaultPassword" name="password" type="password" autocomplete="current-password" maxlength="128" required />
       </div>
 
       <button class="login-button" type="submit">Unlock Vault</button>
@@ -659,7 +659,7 @@
         Opened quietly
       </div>
       <div class="vault-actions" aria-label="Vault actions">
-        <a class="vault-action" href="vault-content.html">Inner Sanctum</a>
+        <a class="vault-action" href="#vaultContent">Inner Sanctum</a>
         <button class="vault-action" type="button" id="vaultLogout">Lock Vault</button>
       </div>
     </div>
@@ -680,7 +680,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="vaultContent">
     <section class="reading-section butterfly">
       <div class="reading-wrap">
         <p class="reading-kicker reveal">01 | The Butterfly Effect</p>
@@ -788,9 +788,12 @@
 
   <script>
     const VAULT_CREDENTIALS = [
-      { username: "tejaswanth", password: "2406" },
-      { username: "tejas", password: "2406" }
+      { usernameHash: "82c82d647807f58765740a1d4cab135e45aaded3088aab2aa76ff6f0a805e3b1", passwordHash: "d2b7fb53758ababe5a84cd7f389ce6a63f6e8aedf186076858e48e3e726608eb" },
+      { usernameHash: "1ff27e6e2bbe6166f3e8054e819732b0b173f02ff52a7f5353abe8e8f3647a1d", passwordHash: "d2b7fb53758ababe5a84cd7f389ce6a63f6e8aedf186076858e48e3e726608eb" }
     ];
+
+    const VAULT_HANDOFF_KEY = "researchVaultHandoff";
+    const VAULT_ACCESS_KEY = "vaultUnlocked";
 
     const loginForm = document.getElementById("vaultLogin");
     const usernameInput = document.getElementById("vaultUsername");
@@ -802,20 +805,31 @@
     const vaultSession = {
       get() {
         try {
-          return sessionStorage.getItem("vaultUnlocked") === "true";
+          return sessionStorage.getItem(VAULT_ACCESS_KEY) === "true" && Boolean(sessionStorage.getItem(VAULT_HANDOFF_KEY));
         } catch {
           return document.body.dataset.vaultUnlocked === "true";
         }
       },
       set(value) {
         try {
-          if (value) sessionStorage.setItem("vaultUnlocked", "true");
-          else sessionStorage.removeItem("vaultUnlocked");
+          if (value) sessionStorage.setItem(VAULT_ACCESS_KEY, "true");
+          else {
+            sessionStorage.removeItem(VAULT_ACCESS_KEY);
+            sessionStorage.removeItem(VAULT_HANDOFF_KEY);
+          }
         } catch {
           document.body.dataset.vaultUnlocked = value ? "true" : "false";
         }
       }
     };
+
+    function hasResearchHandoff() {
+      try {
+        return Boolean(sessionStorage.getItem(VAULT_HANDOFF_KEY));
+      } catch {
+        return false;
+      }
+    }
 
     function revealVisibleContent() {
       document.querySelectorAll(".hero .reveal").forEach((element) => element.classList.add("visible"));
@@ -839,10 +853,18 @@
       window.scrollTo({ top: 0, behavior: "auto" });
     }
 
-    function isValidCredential(username, password) {
-      const normalizedUsername = username.trim().toLowerCase();
+    async function hashValue(value) {
+      const bytes = new TextEncoder().encode(value);
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function isValidCredential(username, password) {
+      if (!/^[A-Za-z0-9._-]{1,32}$/.test(username.trim()) || password.length < 4 || password.length > 128) return false;
+      const usernameHash = await hashValue(username.trim().toLowerCase());
+      const passwordHash = await hashValue(password);
       return VAULT_CREDENTIALS.some((credential) => (
-        credential.username === normalizedUsername && credential.password === password
+        credential.usernameHash === usernameHash && credential.passwordHash === passwordHash
       ));
     }
 
@@ -863,16 +885,21 @@
       history.replaceState(null, "", window.location.pathname);
     }
 
-    if (vaultSession.get()) {
+    if (!hasResearchHandoff()) {
+      loginError.textContent = "Start at the Research Publications page to request vault access.";
+      loginForm.querySelector("button[type=submit]").disabled = true;
+      usernameInput.disabled = true;
+      passwordInput.disabled = true;
+    } else if (vaultSession.get()) {
       unlockVault();
     } else {
       usernameInput.focus();
     }
 
-    loginForm.addEventListener("submit", (event) => {
+    loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();
 
-      if (isValidCredential(usernameInput.value, passwordInput.value)) {
+      if (await isValidCredential(usernameInput.value, passwordInput.value)) {
         unlockVault();
         return;
       }

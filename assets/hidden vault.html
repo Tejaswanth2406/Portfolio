@@ -162,6 +162,63 @@ Claude finished the response
   .puzzle-btn:active{ transform: translateY(0); }
   .puzzle-btn:disabled{ opacity:0.5; cursor:not-allowed; }
 
+  /* Hidden button that appears on hover */
+  .clue-hidden-btn{
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+  .clue-box:hover .clue-hidden-btn{
+    opacity: 1;
+  }
+
+  /* Answer input section for each clue */
+  .clue-answer-wrapper{
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .clue-answer-wrapper.is-visible{
+    display: flex;
+  }
+  .clue-answer-input{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    padding: 10px 16px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 300px;
+  }
+  .clue-answer-input:focus{
+    outline: none;
+    border-color: var(--orange);
+  }
+  .clue-answer-btn{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .clue-answer-btn:hover{
+    opacity: 0.9;
+  }
+  .clue-answer-error{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #e74c3c;
+  }
+
   .puzzle-final{
     display:none; flex-direction:column; align-items:center; gap:20px;
     opacity:0;
@@ -663,42 +720,52 @@ Claude finished the response
       <div id="lockFlap"></div>
     </div>
 
-    <!-- ============ PUZZLE CHALLENGE: 3 CLUES PROGRESSION ============ -->
+    <!-- ============ PUZZLE CHALLENGE: 3 CLUES WITH HIDDEN BUTTONS ============ -->
     <div class="puzzle-section" id="puzzleSection">
-      <!-- Clue progression boxes -->
-      <div class="clue-box is-visible" id="clue1Box">
+      <!-- CLUE 1 -->
+      <div class="clue-box is-visible" id="clue1Box" style="position:relative;">
         <div class="clue-number">CLUE · 001</div>
         <div class="clue-text">I mark the threshold where one year falls away and another awakens. I am both an ending and a beginning, a mirror reflecting past and future simultaneously. The Romans honored me with a god who watches both directions at once.</div>
+        <button type="button" class="puzzle-btn clue-hidden-btn" onclick="document.getElementById('clue1AnswerWrapper').classList.add('is-visible')">Reveal Answer Input</button>
+        <div class="clue-answer-wrapper" id="clue1AnswerWrapper">
+          <input type="text" class="clue-answer-input" id="clue1Answer" placeholder="Enter answer for CLUE 001" autocomplete="off" spellcheck="false" />
+          <button type="button" class="clue-answer-btn" onclick="validateClueAnswer(1, 'JANE')">Submit Answer</button>
+          <div class="clue-answer-error" id="clue1Error"></div>
+        </div>
       </div>
 
-      <div class="clue-box" id="clue2Box">
+      <!-- CLUE 2 -->
+      <div class="clue-box" id="clue2Box" style="position:relative;">
         <div class="clue-number">CLUE · 002</div>
         <div class="clue-text">Calendars bend to my will—I stand first among twelve. Resolutions are born beneath my gaze. Winter's icy grip still holds me, yet I carry the promise of spring. The new year draws its first breath only when I arrive.</div>
+        <button type="button" class="puzzle-btn clue-hidden-btn" onclick="document.getElementById('clue2AnswerWrapper').classList.add('is-visible')">Reveal Answer Input</button>
+        <div class="clue-answer-wrapper" id="clue2AnswerWrapper">
+          <input type="text" class="clue-answer-input" id="clue2Answer" placeholder="Enter answer for CLUE 002" autocomplete="off" spellcheck="false" />
+          <button type="button" class="clue-answer-btn" onclick="validateClueAnswer(2, 'SCORPIO')">Submit Answer</button>
+          <div class="clue-answer-error" id="clue2Error"></div>
+        </div>
       </div>
 
-      <div class="clue-box" id="clue3Box">
+      <!-- CLUE 3 -->
+      <div class="clue-box" id="clue3Box" style="position:relative;">
         <div class="clue-number">CLUE · 003</div>
         <div class="clue-text">Riddle: I am named after a deity with two faces, one looking back at what was lost, one looking forward to what might be gained. I am the first sentinel in the circle of time. Centuries of humans have made wishes beneath my first day. What month am I?</div>
+        <button type="button" class="puzzle-btn clue-hidden-btn" onclick="document.getElementById('clue3AnswerWrapper').classList.add('is-visible')">Reveal Answer Input</button>
+        <div class="clue-answer-wrapper" id="clue3AnswerWrapper">
+          <input type="text" class="clue-answer-input" id="clue3Answer" placeholder="Enter answer for CLUE 003" autocomplete="off" spellcheck="false" />
+          <button type="button" class="clue-answer-btn" onclick="validateClueAnswer(3, 'JANUARY')">Submit Answer</button>
+          <div class="clue-answer-error" id="clue3Error"></div>
+        </div>
       </div>
 
-      <!-- Navigation between clues -->
-      <div class="puzzle-nav" id="puzzleNav">
-        <button class="puzzle-btn" id="puzzleNextBtn" type="button">Reveal Next Clue</button>
-      </div>
-
-      <!-- Final question & answer section (appears after all clues) -->
+      <!-- Success message -->
       <div class="puzzle-final" id="puzzleFinal">
         <div class="puzzle-final-question">
-          <strong>The riddle is solved. The answer line is revealed:</strong>
+          <strong>All clues solved!</strong>
         </div>
         <div class="puzzle-final-answer">
-          Named after Janus, the Roman god of beginnings and endings, this month ushers in the year. Resolutions are made beneath its cold stars. Hope is kindled in its darkness. The name carries ancient echoes of new beginnings. The month that opens every calendar is JANUARY.
+          You have unlocked all three mysteries. Now enter the vault password.
         </div>
-        <div class="puzzle-final-question">Now you know what to enter.</div>
-        <form class="puzzle-input-field" id="puzzleAnswerForm">
-          <input type="text" id="puzzleAnswer" placeholder="Enter your answer" autocomplete="off" spellcheck="false" />
-        </form>
-        <div class="puzzle-error" id="puzzleAnswerErr" role="alert"></div>
       </div>
     </div>
 
@@ -765,6 +832,16 @@ Claude finished the response
 <script>
 (function(){
   "use strict";
+
+  try {
+    if (!sessionStorage.getItem('researchVaultHandoff')) {
+      window.location.replace('../publications.html');
+      return;
+    }
+  } catch (error) {
+    window.location.replace('../publications.html');
+    return;
+  }
 
   /* =========================================================================
      SplitFlapText — vanilla JS/CSS port of the React Bits component.
@@ -1415,7 +1492,7 @@ Claude finished the response
      Wire everything up: password gate, flap headers, carousel, item grid.
   ========================================================================= */
 
-  var VAULT_PASSWORD = 'JANUARY';
+  var VAULT_PASSWORD = 'KALI';
 
   var lockScreen   = document.getElementById('lockScreen');
   var vaultContent = document.getElementById('vaultContent');
