@@ -1,901 +1,1497 @@
+Claude finished the response
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hidden Vault | Tejaswanth Surisetty</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --paper: #f5f0e8;
-      --paper-soft: #fbf7f0;
-      --ink: #15110d;
-      --ink-70: rgba(21, 17, 13, 0.7);
-      --ink-45: rgba(21, 17, 13, 0.45);
-      --ink-12: rgba(21, 17, 13, 0.12);
-      --wine: #7d1f1f;
-      --rust: #8f431d;
-      --gold: #c2a263;
-      --dark: #15110d;
-      --body-font: "Cormorant Garamond", serif;
-      --display-font: "Playfair Display", serif;
-      --mono-font: "JetBrains Mono", monospace;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-height: 100vh;
-      background:
-        linear-gradient(135deg, rgba(125, 31, 31, 0.08), transparent 36%),
-        linear-gradient(315deg, rgba(194, 162, 99, 0.16), transparent 32%),
-        var(--paper);
-      color: var(--ink);
-      font-family: var(--body-font);
-      overflow-x: hidden;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
-      mix-blend-mode: multiply;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    body.vault-locked {
-      overflow: hidden;
-    }
-
-    body.vault-locked .hero,
-    body.vault-locked main,
-    body.vault-locked .exit {
-      display: none;
-    }
-
-    .vault-login {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 28px;
-      background:
-        radial-gradient(circle at top left, rgba(194, 162, 99, 0.2), transparent 34%),
-        radial-gradient(circle at bottom right, rgba(125, 31, 31, 0.22), transparent 36%),
-        var(--dark);
-      color: var(--paper-soft);
-      position: relative;
-      overflow: hidden;
-    }
-
-    body.vault-unlocked .vault-login {
-      display: none;
-    }
-
-    .vault-login::before {
-      content: "LOCKED";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(140px, 28vw, 360px);
-      line-height: 0.8;
-      color: rgba(251, 247, 240, 0.045);
-      white-space: nowrap;
-      pointer-events: none;
-    }
-
-    .login-panel {
-      width: min(440px, 100%);
-      position: relative;
-      z-index: 2;
-      border: 1px solid rgba(251, 247, 240, 0.16);
-      background: rgba(251, 247, 240, 0.055);
-      backdrop-filter: blur(18px);
-      padding: 34px;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.26);
-    }
-
-    .login-kicker {
-      margin-bottom: 14px;
-      font-family: var(--mono-font);
-      font-size: 10px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .login-title {
-      margin-bottom: 10px;
-      font-family: var(--display-font);
-      font-size: clamp(42px, 9vw, 68px);
-      font-style: italic;
-      font-weight: 900;
-      line-height: 0.95;
-      letter-spacing: 0;
-    }
-
-    .login-copy {
-      margin-bottom: 26px;
-      font-size: 19px;
-      line-height: 1.55;
-      color: rgba(251, 247, 240, 0.68);
-    }
-
-    .login-field {
-      display: grid;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .login-field label {
-      font-family: var(--mono-font);
-      font-size: 9px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(251, 247, 240, 0.58);
-    }
-
-    .login-field input {
-      width: 100%;
-      min-height: 48px;
-      border: 1px solid rgba(251, 247, 240, 0.16);
-      background: rgba(21, 17, 13, 0.34);
-      color: var(--paper-soft);
-      padding: 0 14px;
-      font-family: var(--mono-font);
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .login-field input:focus {
-      border-color: var(--gold);
-      background: rgba(21, 17, 13, 0.48);
-    }
-
-    .login-button {
-      width: 100%;
-      min-height: 48px;
-      margin-top: 4px;
-      border: 1px solid var(--gold);
-      background: var(--gold);
-      color: var(--dark);
-      font-family: var(--mono-font);
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: filter 0.2s ease, transform 0.2s ease;
-    }
-
-    .login-button:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .login-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-top: 12px;
-    }
-
-    .login-secondary,
-    .vault-action {
-      border: 0;
-      background: transparent;
-      color: rgba(251, 247, 240, 0.62);
-      font-family: var(--mono-font);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-decoration: none;
-      cursor: pointer;
-      transition: color 0.2s ease;
-    }
-
-    .login-secondary:hover,
-    .vault-action:hover {
-      color: var(--gold);
-    }
-
-    .login-error {
-      min-height: 20px;
-      margin-top: 14px;
-      font-family: var(--mono-font);
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      color: #f1a6a6;
-    }
-
-    .hero {
-      min-height: 92vh;
-      position: relative;
-      display: grid;
-      align-items: end;
-      padding: 40px 5vw 64px;
-      overflow: hidden;
-      background: var(--wine);
-      color: var(--paper-soft);
-    }
-
-    .hero::before {
-      content: "VAULT";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(180px, 32vw, 430px);
-      letter-spacing: 0;
-      color: rgba(245, 240, 232, 0.07);
-      line-height: 0.8;
-      white-space: nowrap;
-    }
-
-    .hero-top {
-      position: absolute;
-      inset: 38px 5vw auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 24px;
-      z-index: 2;
-    }
-
-    .brand {
-      font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(72px, 12vw, 142px);
-      line-height: 0.82;
-      letter-spacing: 0;
-    }
-
-    .meta {
-      padding-top: 10px;
-      text-align: right;
-      font-family: var(--mono-font);
-      font-size: 10px;
-      line-height: 1.9;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(251, 247, 240, 0.62);
-    }
-
-    .vault-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 16px;
-      padding-top: 10px;
-    }
-
-    .hero-copy {
-      position: relative;
-      z-index: 2;
-      max-width: 900px;
-    }
-
-    .eyebrow {
-      margin-bottom: 20px;
-      font-family: var(--mono-font);
-      font-size: 10px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .hero h1 {
-      max-width: 920px;
-      font-family: var(--display-font);
-      font-size: clamp(48px, 9vw, 112px);
-      font-style: italic;
-      font-weight: 900;
-      line-height: 0.95;
-      letter-spacing: 0;
-    }
-
-    .hero h1 span {
-      display: block;
-      color: var(--gold);
-      font-style: normal;
-    }
-
-    .hero-subtitle {
-      max-width: 620px;
-      margin-top: 28px;
-      font-size: clamp(19px, 2vw, 26px);
-      line-height: 1.45;
-      color: rgba(251, 247, 240, 0.78);
-    }
-
-    .tag-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 34px;
-    }
-
-    .tag {
-      border: 1px solid rgba(251, 247, 240, 0.22);
-      padding: 8px 12px;
-      font-family: var(--mono-font);
-      font-size: 9px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(251, 247, 240, 0.66);
-      background: rgba(251, 247, 240, 0.04);
-    }
-
-    main {
-      position: relative;
-      z-index: 1;
-    }
-
-    .reading-section {
-      padding: 100px 5vw;
-      border-bottom: 1px solid var(--ink-12);
-    }
-
-    .reading-wrap {
-      width: min(1120px, 100%);
-      margin: 0 auto;
-    }
-
-    .reading-kicker {
-      margin-bottom: 18px;
-      font-family: var(--mono-font);
-      font-size: 10px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--wine);
-    }
-
-    .reading-title {
-      margin-bottom: 34px;
-      font-family: var(--display-font);
-      font-size: clamp(48px, 8vw, 104px);
-      font-weight: 900;
-      line-height: 0.92;
-      letter-spacing: 0;
-    }
-
-    .reading-title em {
-      color: var(--rust);
-      font-style: italic;
-    }
-
-    .reading-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.82fr) minmax(320px, 1.18fr);
-      gap: clamp(36px, 6vw, 86px);
-      align-items: start;
-    }
-
-    .pull-note {
-      position: sticky;
-      top: 42px;
-      padding-top: 18px;
-      border-top: 2px solid var(--ink);
-      font-family: var(--display-font);
-      font-size: clamp(26px, 3vw, 42px);
-      font-style: italic;
-      line-height: 1.18;
-    }
-
-    .pull-note span {
-      display: block;
-      margin-top: 22px;
-      font-family: var(--mono-font);
-      font-size: 10px;
-      font-style: normal;
-      font-weight: 400;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ink-45);
-    }
-
-    .essay {
-      max-width: 760px;
-      font-size: clamp(20px, 2vw, 27px);
-      line-height: 1.48;
-      color: var(--ink);
-    }
-
-    .essay p + p {
-      margin-top: 28px;
-    }
-
-    .essay strong {
-      font-weight: 700;
-      color: var(--wine);
-      letter-spacing: 0.02em;
-    }
-
-    .essay .drop:first-letter {
-      float: left;
-      padding: 9px 9px 0 0;
-      font-family: var(--display-font);
-      font-size: 82px;
-      line-height: 0.72;
-      color: var(--wine);
-      font-weight: 900;
-    }
-
-    .butterfly {
-      background: var(--paper-soft);
-    }
-
-    .transform {
-      background:
-        linear-gradient(180deg, rgba(21, 17, 13, 0.04), transparent 46%),
-        var(--paper);
-    }
-
-    .become {
-      background: #f9f1ea;
-    }
-
-    .become .reading-title,
-    .become .pull-note,
-    .become strong {
-      color: #8b3a11;
-    }
-
-    .exit {
-      min-height: 72vh;
-      display: grid;
-      place-items: center;
-      padding: 90px 5vw;
-      text-align: center;
-      background: var(--dark);
-      color: var(--paper-soft);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .exit::before {
-      content: "BECOME";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(140px, 25vw, 330px);
-      color: rgba(251, 247, 240, 0.05);
-      line-height: 0.8;
-      letter-spacing: 0;
-      white-space: nowrap;
-    }
-
-    .exit-inner {
-      position: relative;
-      z-index: 2;
-      width: min(760px, 100%);
-    }
-
-    .exit-label {
-      margin-bottom: 18px;
-      font-family: var(--mono-font);
-      font-size: 10px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .exit h2 {
-      font-family: var(--display-font);
-      font-size: clamp(48px, 8vw, 104px);
-      font-style: italic;
-      line-height: 0.92;
-      letter-spacing: 0;
-    }
-
-    .exit h2 span {
-      display: block;
-      color: var(--gold);
-      font-style: normal;
-    }
-
-    .exit-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 42px;
-    }
-
-    .exit-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      border: 1px solid rgba(251, 247, 240, 0.18);
-      padding: 0 20px;
-      font-family: var(--mono-font);
-      font-size: 10px;
-      letter-spacing: 0.15em;
-      text-decoration: none;
-      text-transform: uppercase;
-      color: rgba(251, 247, 240, 0.68);
-      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
-    }
-
-    .exit-link:hover,
-    .exit-link.primary {
-      border-color: var(--gold);
-      background: var(--gold);
-      color: var(--dark);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    @media (max-width: 860px) {
-      .hero {
-        min-height: 88vh;
-        padding: 32px 26px 52px;
-      }
-
-      .hero-top {
-        inset: 28px 26px auto;
-      }
-
-      .meta {
-        display: none;
-      }
-
-      .reading-section {
-        padding: 78px 26px;
-      }
-
-      .reading-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .pull-note {
-        position: relative;
-        top: auto;
-      }
-
-      .essay {
-        font-size: 21px;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .brand {
-        font-size: 64px;
-      }
-
-      .hero h1,
-      .reading-title,
-      .exit h2 {
-        font-size: clamp(42px, 14vw, 64px);
-      }
-
-      .hero-subtitle,
-      .essay {
-        font-size: 19px;
-      }
-
-      .essay .drop:first-letter {
-        font-size: 64px;
-      }
-
-      .tag-cloud,
-      .exit-links,
-      .login-actions,
-      .vault-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .exit-link,
-      .vault-action {
-        justify-content: center;
-        text-align: center;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vault — Private Access</title>
+<meta name="robots" content="noindex, nofollow" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- GSAP (powers the depth carousel) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<style>
+  :root{
+    --paper:      
+#ffffff;
+    --ink:        
+#141414;
+    --ink-soft:   
+#6b6b6b;
+    --orange:     
+#ff4d1c;
+    --orange-dim: 
+#ffb59c;
+    --hairline:   
+#e9e5df;
+    --tile:       
+#141414;
+    --tile-text:  
+#ff5a26;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection{ background: var(--orange); color:#fff; }
+
+  a{ color:inherit; }
+
+  .visually-hidden{
+    position:absolute; width:1px; height:1px; overflow:hidden;
+    clip:rect(0 0 0 0); white-space:nowrap;
+  }
+
+  /* ============ TOP BAR (visible once unlocked) ============ */
+  .topbar{
+    position: fixed; inset: 0 0 auto 0;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 22px clamp(20px, 5vw, 56px);
+    z-index: 40;
+    mix-blend-mode: normal;
+    pointer-events:none;
+  }
+  .topbar *{ pointer-events:auto; }
+  .brand{
+    font-weight:700; font-size: 15px; letter-spacing: 0.04em;
+    color: var(--ink);
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand .dot{ width:7px; height:7px; border-radius:50%; background:var(--orange); }
+  .lock-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px; letter-spacing:0.04em;
+    background:none; border:1px solid var(--hairline);
+    padding:8px 14px; border-radius:999px; cursor:pointer;
+    color: var(--ink-soft);
+    transition: border-color .25s ease, color .25s ease;
+  }
+  .lock-btn:hover{ border-color: var(--orange); color: var(--orange); }
+
+  /* ============ LOCK SCREEN ============ */
+  .lock-screen{
+    position: fixed; inset:0;
+    background: var(--paper);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap: 36px;
+    z-index: 100;
+    padding: 24px;
+    transition: opacity .8s cubic-bezier(.22,1,.36,1), visibility .8s;
+  }
+  .lock-screen.is-hidden{
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* ============ PUZZLE CHALLENGE ============ */
+  .puzzle-section{
+    display:flex; flex-direction:column; align-items:center; gap:28px;
+    opacity:1;
+    transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1);
+  }
+  .puzzle-section.puzzle-hidden{
+    opacity:0;
+    pointer-events:none;
+    transform: translateY(-8px);
+  }
+
+  .puzzle-question{
+    font-size: clamp(16px, 2vw, 18px);
+    color: var(--ink);
+    text-align:center;
+    max-width: 400px;
+    line-height:1.5;
+  }
+  .puzzle-question .hint{
+    font-weight:600;
+    color: var(--orange);
+  }
+
+  .month-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+    gap: 10px;
+    max-width: 380px;
+  }
+  .month-btn{
+    aspect-ratio:1;
+    border: 2px solid var(--hairline);
+    background: var(--paper);
+    color: var(--ink);
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight:600;
+    letter-spacing:0.04em;
+    border-radius: 8px;
+    cursor:pointer;
+    transition: all .25s ease;
+  }
+  .month-btn:hover{ 
+    border-color: var(--orange);
+    background: #fff7f4;
+  }
+  .month-btn.incorrect{
+    animation: shake .42s cubic-bezier(.36,.07,.19,.97);
+    border-color: var(--orange);
+  }
+  .month-btn.correct{
+    background: var(--orange);
+    color:#fff;
+    border-color: var(--orange);
+  }
+
+  .puzzle-hint{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-align:center;
+  }
+
+  .lock-mark{ width: 46px; height:46px; }
+  .lock-mark path, .lock-mark circle, .lock-mark rect{
+    stroke: var(--orange);
+  }
+
+  .lock-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.14em;
+    color: var(--ink-soft);
+    text-align:center;
+  }
+
+  .lock-title{
+    font-size: clamp(30px, 6vw, 54px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    line-height:1;
+    color: var(--ink);
+    text-align:center;
+  }
+  .lock-title .accent{ color: var(--orange); }
+
+  .flap-wrap{ display:flex; justify-content:center; }
+
+  form.lock-form{
+    display:flex; flex-direction:column; align-items:center; gap: 18px;
+    width: min(360px, 86vw);
+  }
+
+  .field{
+    width:100%;
+    position: relative;
+  }
+  .field input{
+    width:100%;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 16px;
+    letter-spacing: 0.28em;
+    text-align:center;
+    padding: 14px 12px 12px;
+    border: none;
+    border-bottom: 1.5px solid var(--hairline);
+    background: transparent;
+    color: var(--ink);
+    outline:none;
+    transition: border-color .25s ease;
+  }
+  .field input::placeholder{ color:
+#c9c5bd; letter-spacing:0.1em; }
+  .field input:focus{ border-color: var(--orange); }
+
+  .field.is-error input{
+    animation: shake .42s cubic-bezier(.36,.07,.19,.97);
+    border-color: var(--orange);
+  }
+  @keyframes shake{
+    10%,90%{ transform: translateX(-1px); }
+    20%,80%{ transform: translateX(2px); }
+    30%,50%,70%{ transform: translateX(-4px); }
+    40%,60%{ transform: translateX(4px); }
+  }
+
+  .lock-error{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--orange);
+    height: 14px;
+    text-align:center;
+  }
+
+  .unlock-btn{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    background: var(--orange);
+    color:#fff;
+    border:none;
+    padding: 13px 30px;
+    border-radius: 999px;
+    cursor:pointer;
+    transition: transform .3s cubic-bezier(.22,1,.36,1), background .3s ease;
+  }
+  .unlock-btn:hover{ transform: translateY(-2px); background:
+#e8420f; }
+  .unlock-btn:active{ transform: translateY(0); }
+
+  .lock-hint{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color:
+#b9b4ab;
+    text-align:center;
+    max-width: 320px;
+    line-height:1.6;
+  }
+
+  /* ============ VAULT CONTENT ============ */
+  .vault{
+    opacity:0;
+    transform: translateY(14px);
+    transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1);
+    padding: 140px clamp(20px, 6vw, 64px) 100px;
+  }
+  .vault.is-visible{ opacity:1; transform:none; }
+
+  .vault-hero{
+    display:flex; flex-direction:column; gap:22px;
+    margin-bottom: 90px;
+  }
+  .vault-kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.14em; color:var(--ink-soft);
+  }
+  .vault-flap-line{ display:flex; }
+
+  .vault-lede{
+    max-width: 640px;
+    font-size: clamp(17px, 2vw, 20px);
+    line-height:1.6;
+    color: var(--ink-soft);
+  }
+  .vault-lede .accent{ color: var(--orange); font-weight:600; }
+
+  .section-label{
+    display:flex; align-items:baseline; gap:12px;
+    margin-bottom: 26px;
+  }
+  .section-label .num{
+    font-family:'IBM Plex Mono', monospace;
+    color: var(--orange);
+    font-size:13px;
+  }
+  .section-label .title{
+    font-size: 15px; letter-spacing:0.02em; color: var(--ink);
+    font-weight:600;
+  }
+  .section-label .line{
+    flex:1; height:1px; background:var(--hairline);
+  }
+
+  .carousel-shell{
+    position: relative;
+    height: min(58vh, 480px);
+    margin-bottom: 110px;
+  }
+
+  /* ---- grid of vault items (secondary content, static) ---- */
+  .item-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 2px;
+    background: var(--hairline);
+    border: 1px solid var(--hairline);
+  }
+  .item-card{
+    background: var(--paper);
+    padding: 26px 22px;
+    display:flex; flex-direction:column; gap:34px; justify-content:space-between;
+    min-height: 190px;
+    transition: background .3s ease;
+  }
+  .item-card:hover{ background:
+#fff7f4; }
+  .item-card .idx{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color: var(--orange);
+  }
+  .item-card .name{
+    font-size: 16px; font-weight:600;
+  }
+  .item-card .meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--ink-soft); letter-spacing:0.04em;
+  }
+
+  /* ---- Clue panel (DecryptedText) ---- */
+  .clue-panel{
+    position:relative;
+    background: var(--ink);
+    border-radius: 16px;
+    padding: clamp(28px, 5vw, 58px);
+    overflow:hidden;
+    margin-bottom: 110px;
+  }
+  .clue-panel::after{
+    content:'';
+    position:absolute; inset:0;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 3px);
+    pointer-events:none;
+  }
+  .clue-head{
+    display:flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.14em;
+    color: var(--orange);
+    opacity:0.85;
+    margin-bottom: 22px;
+  }
+  .clue-head .pulse{
+    width:6px; height:6px; border-radius:50%;
+    background: var(--orange);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:0.35; transform:scale(0.7); }
+  }
+  .clue-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size: clamp(19px, 2.6vw, 27px);
+    color:#fff;
+    letter-spacing:0.01em;
+    margin-bottom: 30px;
+    max-width: 620px;
+  }
+  .clue-text{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 14.5px;
+    line-height: 1.95;
+    max-width: 620px;
+  }
+  .encrypted-char{
+    color: var(--orange);
+    opacity:0.9;
+    text-shadow: 0 0 8px rgba(255,77,28,0.55);
+  }
+  .decrypted-char{
+    color: 
+#f2ede4;
+  }
+  .clue-foot{
+    margin-top: 34px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.4);
+  }
+
+  footer.vault-footer{
+    margin-top: 120px;
+    padding-top: 26px;
+    border-top: 1px solid var(--hairline);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color: var(--ink-soft); letter-spacing:0.04em;
+  }
+
+  @media (max-width: 640px){
+    .carousel-shell{ height: 46vh; }
+  }
+
+  /* ====================== SplitFlapText (vanilla) ====================== */
+  .split-flap{
+    display:inline-flex;
+    align-items:center;
+    gap: var(--sf-gap, 6px);
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    line-height:1;
+    letter-spacing: 0.03em;
+    white-space: pre;
+    user-select:none;
+  }
+  .split-flap__tile{
+    position:relative;
+    width: 0.82em;
+    height: 1.12em;
+    overflow:hidden;
+    border-radius: var(--sf-radius, 6px);
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255,255,255,0.14), transparent 44%),
+      linear-gradient(180deg, color-mix(in srgb, var(--sf-tile, 
+#141414) 82%, white), var(--sf-tile, 
+#141414));
+    box-shadow:
+      0 0.03em 0.08em rgba(255,255,255,0.06) inset,
+      0 -0.05em 0.1em rgba(0,0,0,0.4) inset,
+      0 0.14em 0.3em rgba(0,0,0,0.22);
+    perspective: 400px;
+  }
+  .split-flap__tile::before{
+    content:'';
+    position:absolute; z-index:8;
+    top:calc(50% - 0.5px); left:0; width:100%; height:1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16) 18%, rgba(0,0,0,0.6) 50%, rgba(255,255,255,0.12) 82%, transparent);
+  }
+  .split-flap__half{
+    position:absolute; left:0; width:100%; height:50%; overflow:hidden;
+    background: var(--sf-tile, 
+#141414);
+  }
+  .split-flap__half--top{ top:0; }
+  .split-flap__half--bottom{
+    bottom:0;
+    background: color-mix(in srgb, var(--sf-tile, 
+#141414) 90%, black);
+  }
+  .split-flap__char{
+    position:absolute; left:0; width:100%; height:200%;
+    display:flex; align-items:center; justify-content:center;
+    color: var(--sf-text, 
+#ff5a26);
+    font-size: var(--sf-size, 32px);
+  }
+  .split-flap__half--top .split-flap__char{ top:0; }
+  .split-flap__half--bottom .split-flap__char{ bottom:0; }
+
+  .split-flap__flap{
+    position:absolute; left:0; width:100%; height:50%; overflow:hidden;
+    background: var(--sf-tile, 
+#141414);
+    z-index:6;
+    transform-style: preserve-3d;
+  }
+  .split-flap__flap--front{
+    top:0; transform-origin:center bottom;
+    animation: sf-front var(--sf-flip, 0.12s) cubic-bezier(.23,1,.32,1) both;
+  }
+  .split-flap__flap--back{
+    bottom:0; transform-origin:center top;
+    transform: rotateX(90deg);
+    background: color-mix(in srgb, var(--sf-tile, 
+#141414) 90%, black);
+    animation: sf-back var(--sf-flip, 0.12s) cubic-bezier(.23,1,.32,1) both;
+  }
+  @keyframes sf-front{
+    0%{ transform:rotateX(0deg); filter:brightness(1.06); }
+    100%{ transform:rotateX(-90deg); filter:brightness(0.5); }
+  }
+  @keyframes sf-back{
+    0%,45%{ transform:rotateX(90deg); filter:brightness(0.56); }
+    100%{ transform:rotateX(0deg); filter:brightness(1); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .split-flap__flap{ animation:none !important; }
+  }
+
+  /* ====================== DepthCarousel (vanilla) ====================== */
+  .depth-carousel{
+    position:relative; width:100%; height:100%;
+    display:flex; align-items:center; justify-content:center;
+    perspective: var(--dc-perspective, 1400px);
+    touch-action: pan-y;
+    outline:none;
+    user-select:none; -webkit-user-select:none;
+    cursor:grab;
+  }
+  .depth-carousel:active{ cursor:grabbing; }
+  .depth-carousel__stage{ position:absolute; inset:0; transform-style:preserve-3d; }
+  .depth-carousel__card{
+    position:absolute; top:50%; left:50%;
+    transform: translate(-50%,-50%);
+    overflow:hidden;
+    background: var(--ink);
+    box-shadow: 0 30px 60px -20px rgba(20,20,20,0.28), 0 8px 20px -10px rgba(20,20,20,0.18);
+    cursor:pointer;
+    display:flex; flex-direction:column; justify-content:flex-end;
+  }
+  .depth-carousel__card img{
+    width:100%; height:100%; object-fit:cover; display:block; pointer-events:none;
+    -webkit-user-drag:none;
+  }
+  .depth-carousel__tint{
+    position:absolute; inset:0; opacity:0; pointer-events:none; mix-blend-mode:multiply;
+  }
+  .depth-carousel__label{
+    position:absolute; left:0; bottom:0; width:100%;
+    padding: 16px 18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.05em;
+    color:#fff;
+    background: linear-gradient(0deg, rgba(0,0,0,0.55), transparent);
+    z-index:2;
+  }
+  .depth-carousel__arrow{
+    position:absolute; top:50%; transform:translateY(-50%);
+    z-index:3000; width:42px; height:42px;
+    display:grid; place-items:center;
+    border:1px solid var(--hairline); border-radius:999px;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(8px);
+    color: var(--ink); cursor:pointer;
+    transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  .depth-carousel__arrow:hover{ background: var(--orange); border-color:var(--orange); color:#fff; }
+  .depth-carousel__arrow:active{ transform: translateY(-50%) scale(0.94); }
+  .depth-carousel__arrow--prev{ left:6px; }
+  .depth-carousel__arrow--next{ right:6px; }
+  .depth-carousel__dots{
+    position:absolute; bottom:14px; left:50%; transform:translateX(-50%);
+    z-index:3000; display:flex; gap:8px;
+    padding:8px 12px; border-radius:999px;
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(6px);
+    border: 1px solid var(--hairline);
+  }
+  .depth-carousel__dot{
+    width:6px; height:6px; padding:0; border:none; border-radius:999px;
+    background: rgba(20,20,20,0.25); cursor:pointer;
+    transition: width .25s ease, background .25s ease;
+  }
+  .depth-carousel__dot.is-active{ width:18px; background: var(--orange); }
+</style>
 </head>
-<body class="vault-locked">
-  <section class="vault-login" aria-label="Vault login">
-    <form class="login-panel" id="vaultLogin" autocomplete="off">
-      <p class="login-kicker">Restricted Access</p>
-      <h1 class="login-title">Enter the vault.</h1>
-      <p class="login-copy">This page needs a username and password before the hidden notes open.</p>
+<body>
 
-      <div class="login-field">
-        <label for="vaultUsername">Username</label>
-        <input id="vaultUsername" name="username" type="text" autocomplete="username" required />
-      </div>
+  <!-- ============ TOP BAR ============ -->
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span>VAULT</div>
+    <button class="lock-btn" id="lockBtn" type="button">Lock</button>
+  </div>
 
-      <div class="login-field">
-        <label for="vaultPassword">Password</label>
-        <input id="vaultPassword" name="password" type="password" autocomplete="current-password" required />
-      </div>
+  <!-- ============ LOCK SCREEN ============ -->
+  <div class="lock-screen" id="lockScreen">
+    <svg class="lock-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="21" width="28" height="20" rx="3" stroke-width="2"/>
+      <path d="M16 21v-6a8 8 0 0 1 16 0v6" stroke-width="2" fill="none"/>
+      <circle cx="24" cy="30" r="2.6" stroke-width="2"/>
+      <path d="M24 32.6V36" stroke-width="2"/>
+    </svg>
 
-      <button class="login-button" type="submit">Unlock Vault</button>
-      <div class="login-actions">
-        <button class="login-secondary" type="button" id="togglePassword">Show password</button>
-        <a class="login-secondary" href="index.html">Return to portfolio</a>
+    <div class="lock-eyebrow">PRIVATE ARCHIVE — AUTHORIZATION REQUIRED</div>
+
+    <div class="lock-title">Enter the <span class="accent">vault</span></div>
+
+    <div class="flap-wrap">
+      <div id="lockFlap"></div>
+    </div>
+
+    <!-- ============ PUZZLE CHALLENGE (appears first) ============ -->
+    <div class="puzzle-section" id="puzzleSection">
+      <div class="puzzle-question">
+        First, solve the challenge: <span class="hint">Which month begins the year?</span>
       </div>
-      <p class="login-error" id="loginError" aria-live="polite"></p>
+      <div class="month-grid" id="monthGrid"></div>
+      <div class="puzzle-hint">Click the correct month to proceed</div>
+    </div>
+
+    <!-- ============ PASSWORD FORM (appears after puzzle is solved) ============ -->
+    <form class="lock-form" id="lockForm" autocomplete="off" style="display:none;">
+      <div class="field" id="pwField">
+        <label for="pw" class="visually-hidden">Password</label>
+        <input id="pw" name="pw" type="password" placeholder="••••••••" inputmode="text" spellcheck="false" required />
+      </div>
+      <div class="lock-error" id="lockErr" role="alert" aria-live="polite"></div>
+      <button class="unlock-btn" type="submit">Unlock</button>
+      <div class="lock-hint">Puzzle solved. Enter the access code to proceed — this is a front-end lock only, not real security.</div>
     </form>
-  </section>
+  </div>
 
-  <header class="hero">
-    <div class="hero-top">
-      <div class="brand">VAULT</div>
-      <div class="meta">
-        Private archive<br />
-        Three notes for becoming<br />
-        Opened quietly
+  <!-- ============ VAULT CONTENT ============ -->
+  <main class="vault" id="vaultContent">
+    <section class="vault-hero">
+      <div class="vault-kicker">ACCESS GRANTED — SESSION OPEN</div>
+      <div class="vault-flap-line">
+        <div id="statusFlap"></div>
       </div>
-      <div class="vault-actions" aria-label="Vault actions">
-        <a class="vault-action" href="vault-content.html">Inner Sanctum</a>
-        <button class="vault-action" type="button" id="vaultLogout">Lock Vault</button>
-      </div>
-    </div>
+      <p class="vault-lede">Everything kept here is <span class="accent">off the record</span> — including one thing that isn't a file at all. Somewhere below is a message written for whoever gets this far. Decrypt it, read it slowly, and lock the vault back up when you're done.</p>
+    </section>
 
-    <div class="hero-copy reveal">
-      <p class="eyebrow">Unlocked | Read Slowly</p>
-      <h1>Hidden pages for <span>staying, changing, becoming.</span></h1>
-      <p class="hero-subtitle">
-        A quieter vault for the words that matter: small choices, steady habits, silent discipline.
-      </p>
-      <div class="tag-cloud" aria-label="Vault themes">
-        <span class="tag">Stay</span>
-        <span class="tag">Start small</span>
-        <span class="tag">Stay consistent</span>
-        <span class="tag">Do not announce</span>
-        <span class="tag">Become</span>
+    <section>
+      <div class="section-label">
+        <span class="num">01</span>
+        <span class="title">Archive</span>
+        <span class="line"></span>
       </div>
-    </div>
-  </header>
+      <div class="carousel-shell" id="carouselShell"></div>
+    </section>
 
-  <main>
-    <section class="reading-section butterfly">
-      <div class="reading-wrap">
-        <p class="reading-kicker reveal">01 | The Butterfly Effect</p>
-        <h2 class="reading-title reveal">Stay. <em>Stay loudly.</em></h2>
-        <div class="reading-grid">
-          <aside class="pull-note reveal">
-            The universe would notice. So just stay.
-            <span>by srwpoetry</span>
-          </aside>
-          <article class="essay reveal">
-            <p class="drop">
-              You need to stay. And you need to stay loudly. You are afraid of making bad choices, but the truth is this: the tiniest actions will influence the course of the rest of your life and you cannot control it.
-            </p>
-            <p>
-              So many factors play a part in you being here today: a delayed train, an extra cup of tea, the number of seconds your parents took to cross the street. This is chaos theory. Sensitivity. Mathematics. You are here.
-            </p>
-            <p>
-              Every choice you have ever made has led you to right now, reading this. While you exist, every movement and moment matters. Those bad choices may lead you to the best days of your life, if you were to play it all in rewind.
-            </p>
-            <p>
-              Change will come, even if you are standing still. Butterflies will keep flapping their wings and causing hurricanes. So make your choices and make them loud. Trust your gut. Trust energy.
-            </p>
-            <p>
-              If you ceased to exist, the universe would notice. The mess that would make. The hearts that would break. So just stay. Stay for bad choices. Stay for great ones. Stay. Cause a few hurricanes.
-            </p>
-          </article>
-        </div>
+    <section>
+      <div class="section-label">
+        <span class="num">02</span>
+        <span class="title">Cipher</span>
+        <span class="line"></span>
+      </div>
+      <div class="clue-panel">
+        <div class="clue-head"><span class="pulse"></span>DECRYPTING FILE — CLUE·001</div>
+        <div class="clue-title">THE THINGS WE WERE NEVER LOOKING FOR</div>
+        <div class="clue-text" id="clueText"></div>
+        <div class="clue-foot">This is the clue. Everything after it is context.</div>
       </div>
     </section>
 
-    <section class="reading-section transform">
-      <div class="reading-wrap">
-        <p class="reading-kicker reveal">02 | Actually Transform Your Life</p>
-        <h2 class="reading-title reveal">Start <em>small.</em><br />Keep going.</h2>
-        <div class="reading-grid">
-          <aside class="pull-note reveal">
-            Habits keep you moving when motivation fades.
-            <span>sunailablog</span>
-          </aside>
-          <article class="essay reveal">
-            <p class="drop">
-              The best way to create lasting change in your life is through habits. Habits make you keep going, even when motivation fades. In the beginning, we are usually full of energy and try to be perfect, but once a low point hits, we tend to drop everything.
-            </p>
-            <p>
-              The goal is to develop habits that you do automatically without even thinking, like brushing your teeth or checking your phone without realizing it. When things become that natural, you have really achieved something.
-            </p>
-            <p>
-              The key is: <strong>start small.</strong> When motivation is high, you may feel like you can change the world. But the bigger the goal, the faster you burn out. If you want to start running regularly, begin with a daily walk outside. It does not have to be long. Maybe just five minutes.
-            </p>
-            <p>
-              Once you are used to it, focus on keeping it <strong>consistent.</strong> When simple habits become automatic, you create the foundation to gradually build more. Maybe you jog once a week and enjoy a healthy meal afterward. Eventually, preparing healthy meals or going for a quick run becomes part of your daily rhythm.
-            </p>
-            <p>
-              Over time, even on tough days, you may find yourself naturally keeping up with these small changes. Bit by bit, they add up. You are not pushing yourself to make big changes; you are layering small wins until they shape your lifestyle.
-            </p>
-          </article>
-        </div>
+    <section>
+      <div class="section-label">
+        <span class="num">03</span>
+        <span class="title">Contents</span>
+        <span class="line"></span>
       </div>
+      <div class="item-grid" id="itemGrid"></div>
     </section>
 
-    <section class="reading-section become">
-      <div class="reading-wrap">
-        <p class="reading-kicker reveal">03 | Becoming Her</p>
-        <h2 class="reading-title reveal">Do not announce, <em>become.</em></h2>
-        <div class="reading-grid">
-          <aside class="pull-note reveal">
-            Not everything sacred is visible.
-            <span>@miraclediariesxo</span>
-          </aside>
-          <article class="essay reveal">
-            <p class="drop">
-              Discipline is not loud. It does not need to announce itself to be effective. It exists in the shadows, in the quiet moments no one claps for. It is the version of you that wakes up early even when no one is watching.
-            </p>
-            <p>
-              You do not need to prove that you are evolving when you know you are. That is the beauty of quiet growth. The deeper the transformation, the less you feel like talking about it. You stop explaining your healing, updating people about your goals, and oversharing your routines.
-            </p>
-            <p>
-              There is a calm that arrives when you no longer need people to understand your journey. When you trade external validation for internal alignment, you begin to make decisions based on who you are becoming, not who you have been.
-            </p>
-            <p>
-              This version of you is softer, but stronger. She does not broadcast every win because she is too busy preparing for the next one. She does not need eyes on her to keep going. She does not need a camera to stick to her routine.
-            </p>
-            <p>
-              Some people will fall away. Some will not understand why you are quieter now. Let them wonder. Your silence is not absence; it is ascension. The more you disconnect from distraction, the more you reconnect with direction.
-            </p>
-            <p>
-              This is the era of full focus. Of radical self-trust. Of doing it for you, not them. You did not just change. You became.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
+    <footer class="vault-footer">
+      <span>© VAULT — Private Archive</span>
+      <span>Client-side demo lock, not encrypted storage</span>
+    </footer>
   </main>
 
-  <footer class="exit">
-    <div class="exit-inner reveal">
-      <p class="exit-label">End of Vault</p>
-      <h2>Stay quiet.<span>Become loud.</span></h2>
-      <div class="exit-links">
-        <a href="index.html" class="exit-link primary">Return to Portfolio</a>
-        <a href="mailto:tejaswanthsurisetty@gmail.com" class="exit-link">Get in Touch</a>
-      </div>
-    </div>
-  </footer>
+<script>
+(function(){
+  "use strict";
 
-  <script>
-    const VAULT_CREDENTIALS = [
-      { username: "tejaswanth", password: "2406" },
-      { username: "tejas", password: "2406" }
-    ];
+  /* =========================================================================
+     SplitFlapText — vanilla JS/CSS port of the React Bits component.
+     Cycles through phrases, flipping only the characters that change,
+     staggered tile by tile, through a set number of random glyphs.
+  ========================================================================= */
+  function SplitFlapText(el, options){
+    var opts = Object.assign({
+      words: ['LAUNCH READY','SYNC ONLINE','SIGNAL LIVE'],
+      flipDuration: 0.12,
+      stagger: 0.06,
+      cycleDelay: 2400,
+      charset: 'alphanumeric',
+      flipsPerChar: 8,
+      tileColor: '
+#141414',
+      textColor: '
+#ff5a26',
+      tileRadius: 6,
+      gap: 6,
+      fontSize: 32,
+      loop: true,
+      padTo: 12
+    }, options || {});
 
-    const loginForm = document.getElementById("vaultLogin");
-    const usernameInput = document.getElementById("vaultUsername");
-    const passwordInput = document.getElementById("vaultPassword");
-    const loginError = document.getElementById("loginError");
-    const togglePassword = document.getElementById("togglePassword");
-    const vaultLogout = document.getElementById("vaultLogout");
-
-    const vaultSession = {
-      get() {
-        try {
-          return sessionStorage.getItem("vaultUnlocked") === "true";
-        } catch {
-          return document.body.dataset.vaultUnlocked === "true";
-        }
-      },
-      set(value) {
-        try {
-          if (value) sessionStorage.setItem("vaultUnlocked", "true");
-          else sessionStorage.removeItem("vaultUnlocked");
-        } catch {
-          document.body.dataset.vaultUnlocked = value ? "true" : "false";
-        }
-      }
+    var CHARSETS = {
+      alpha: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+      alphanumeric: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
+      numeric: '0123456789'
     };
+    var charset = CHARSETS[opts.charset] || (typeof opts.charset === 'string' ? opts.charset : CHARSETS.alphanumeric);
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function revealVisibleContent() {
-      document.querySelectorAll(".hero .reveal").forEach((element) => element.classList.add("visible"));
+    var width = Math.max.apply(null, [opts.padTo].concat(opts.words.map(function(w){ return w.length; })));
+    var phrases = opts.words.map(function(w){ return (w || '').padEnd(width, ' ').slice(0, width); });
+
+    el.classList.add('split-flap');
+    el.style.setProperty('--sf-tile', opts.tileColor);
+    el.style.setProperty('--sf-text', opts.textColor);
+    el.style.setProperty('--sf-radius', (typeof opts.tileRadius === 'number' ? opts.tileRadius + 'px' : opts.tileRadius));
+    el.style.setProperty('--sf-gap', (typeof opts.gap === 'number' ? opts.gap + 'px' : opts.gap));
+    el.style.setProperty('--sf-size', (typeof opts.fontSize === 'number' ? opts.fontSize + 'px' : opts.fontSize));
+    el.style.setProperty('--sf-flip', Math.max(0.04, opts.flipDuration) + 's');
+    el.setAttribute('role', 'text');
+
+    var tiles = [];
+
+    function ch(c){ return c === ' ' ? '\u00A0' : c; }
+
+    function buildTiles(phrase){
+      el.innerHTML = '';
+      tiles = [];
+      for (var i = 0; i < phrase.length; i++){
+        var tile = document.createElement('span');
+        tile.className = 'split-flap__tile';
+        tile.setAttribute('aria-hidden', 'true');
+
+        var top = document.createElement('span');
+        top.className = 'split-flap__half split-flap__half--top';
+        var topChar = document.createElement('span');
+        topChar.className = 'split-flap__char';
+        topChar.textContent = ch(phrase[i]);
+        top.appendChild(topChar);
+
+        var bottom = document.createElement('span');
+        bottom.className = 'split-flap__half split-flap__half--bottom';
+        var bottomChar = document.createElement('span');
+        bottomChar.className = 'split-flap__char';
+        bottomChar.textContent = ch(phrase[i]);
+        bottom.appendChild(bottomChar);
+
+        tile.appendChild(top);
+        tile.appendChild(bottom);
+        el.appendChild(tile);
+        tiles.push({ el: tile, top: topChar, bottom: bottomChar, current: phrase[i] });
+      }
+      el.setAttribute('aria-label', phrase.trimEnd());
     }
 
-    function unlockVault() {
-      vaultSession.set(true);
-      document.body.classList.remove("vault-locked");
-      document.body.classList.add("vault-unlocked");
-      loginError.textContent = "";
-      revealVisibleContent();
-      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "smooth" }));
-    }
+    function sampleChar(){ return charset.charAt(Math.floor(Math.random() * charset.length)) || ' '; }
 
-    function lockVault() {
-      vaultSession.set(false);
-      document.body.classList.add("vault-locked");
-      document.body.classList.remove("vault-unlocked");
-      passwordInput.value = "";
-      usernameInput.focus();
-      window.scrollTo({ top: 0, behavior: "auto" });
-    }
-
-    function isValidCredential(username, password) {
-      const normalizedUsername = username.trim().toLowerCase();
-      return VAULT_CREDENTIALS.some((credential) => (
-        credential.username === normalizedUsername && credential.password === password
-      ));
-    }
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add("visible");
-        });
-      }, { threshold: 0.12 });
-
-      document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
-    } else {
-      document.querySelectorAll(".reveal").forEach((element) => element.classList.add("visible"));
-    }
-
-    if (new URLSearchParams(window.location.search).has("logout")) {
-      vaultSession.set(false);
-      history.replaceState(null, "", window.location.pathname);
-    }
-
-    if (vaultSession.get()) {
-      unlockVault();
-    } else {
-      usernameInput.focus();
-    }
-
-    loginForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      if (isValidCredential(usernameInput.value, passwordInput.value)) {
-        unlockVault();
+    function flipTile(index, targetChar){
+      var t = tiles[index];
+      if (!t || t.current === targetChar) return;
+      if (prefersReduced){
+        t.top.textContent = ch(targetChar);
+        t.bottom.textContent = ch(targetChar);
+        t.current = targetChar;
         return;
       }
+      var sequence = [];
+      for (var i = 0; i < opts.flipsPerChar; i++) sequence.push(sampleChar());
+      sequence.push(targetChar);
 
-      loginError.textContent = "Wrong username or password.";
-      passwordInput.value = "";
-      passwordInput.focus();
-    });
+      var step = 0;
+      function runStep(){
+        if (step >= sequence.length) return;
+        var from = step === 0 ? t.current : sequence[step - 1];
+        var to = sequence[step];
 
-    [usernameInput, passwordInput].forEach((input) => {
-      input.addEventListener("input", () => {
-        loginError.textContent = "";
+        var front = document.createElement('span');
+        front.className = 'split-flap__flap split-flap__flap--front';
+        var frontChar = document.createElement('span');
+        frontChar.className = 'split-flap__char';
+        frontChar.textContent = ch(from);
+        front.appendChild(frontChar);
+
+        var back = document.createElement('span');
+        back.className = 'split-flap__flap split-flap__flap--back';
+        var backChar = document.createElement('span');
+        backChar.className = 'split-flap__char';
+        backChar.textContent = ch(to);
+        back.appendChild(backChar);
+
+        t.el.appendChild(front);
+        t.el.appendChild(back);
+        t.top.textContent = ch(from);
+        t.bottom.textContent = ch(to);
+
+        setTimeout(function(){
+          if (front.parentNode) front.parentNode.removeChild(front);
+          if (back.parentNode) back.parentNode.removeChild(back);
+          t.current = to;
+          t.top.textContent = ch(to);
+          t.bottom.textContent = ch(to);
+          step++;
+          runStep();
+        }, Math.max(40, opts.flipDuration * 1000));
+      }
+      runStep();
+    }
+
+    function animateTo(phrase){
+      for (var i = 0; i < phrase.length; i++){
+        (function(index){
+          setTimeout(function(){ flipTile(index, phrase[index]); }, index * Math.max(0, opts.stagger * 1000));
+        })(i);
+      }
+    }
+
+    buildTiles(phrases[0] || '');
+
+    if (phrases.length > 1){
+      var idx = 0;
+      var cancelled = false;
+      function scheduleNext(){
+        setTimeout(function(){
+          if (cancelled) return;
+          var next = idx + 1;
+          if (next >= phrases.length && !opts.loop) return;
+          idx = next % phrases.length;
+          animateTo(phrases[idx]);
+          var settleTime = phrases[idx].length * opts.stagger * 1000 + opts.flipsPerChar * opts.flipDuration * 1000;
+          setTimeout(scheduleNext, opts.cycleDelay + settleTime);
+        }, opts.cycleDelay);
+      }
+      scheduleNext();
+      this.destroy = function(){ cancelled = true; };
+    }
+  }
+
+  /* =========================================================================
+     DepthCarousel — vanilla JS/GSAP port of the React Bits component.
+  ========================================================================= */
+  function DepthCarousel(container, options){
+    var opts = Object.assign({
+      items: [],
+      cardWidth: 300,
+      cardHeight: 380,
+      radius: 18,
+      tint: '
+#141414',
+      depth: 220,
+      spread: 90,
+      tilt: 22,
+      tiltDirection: 'right',
+      perspective: 1400,
+      visibleCards: 4,
+      falloff: 0.2,
+      blur: 6,
+      duration: 700,
+      ease: 'power3.out',
+      autoplay: false,
+      autoplayDelay: 3200,
+      loop: true,
+      showControls: true,
+      showIndicators: true,
+      onChange: null
+    }, options || {});
+
+    var data = opts.items.map(function(it){ return typeof it === 'string' ? { image: it, alt: '' } : it; });
+    var count = data.length;
+    var clamp = function(v, mn, mx){ return Math.min(Math.max(v, mn), mx); };
+
+    var root = document.createElement('div');
+    root.className = 'depth-carousel';
+    root.style.setProperty('--dc-perspective', opts.perspective + 'px');
+    root.setAttribute('role', 'group');
+    root.setAttribute('aria-roledescription', 'carousel');
+    root.setAttribute('aria-label', 'Vault archive carousel');
+    root.tabIndex = 0;
+
+    var stage = document.createElement('div');
+    stage.className = 'depth-carousel__stage';
+    root.appendChild(stage);
+
+    var cards = [], overlays = [];
+    data.forEach(function(item, i){
+      var card = document.createElement('div');
+      card.className = 'depth-carousel__card';
+      card.style.width = opts.cardWidth + 'px';
+      card.style.height = opts.cardHeight + 'px';
+      card.style.borderRadius = opts.radius + 'px';
+      card.setAttribute('aria-roledescription', 'slide');
+      card.setAttribute('aria-label', (i + 1) + ' of ' + count);
+
+      var img = document.createElement('img');
+      img.src = item.image;
+      img.alt = item.alt || '';
+      img.draggable = false;
+      card.appendChild(img);
+
+      var tint = document.createElement('span');
+      tint.className = 'depth-carousel__tint';
+      tint.style.background = opts.tint;
+      card.appendChild(tint);
+
+      if (item.label){
+        var label = document.createElement('div');
+        label.className = 'depth-carousel__label';
+        label.textContent = item.label;
+        card.appendChild(label);
+      }
+
+      card.addEventListener('click', function(){
+        if (drag && drag.moved) return;
+        setFocus(i, true);
       });
+
+      stage.appendChild(card);
+      cards.push(card);
+      overlays.push(tint);
     });
 
-    togglePassword.addEventListener("click", () => {
-      const isHidden = passwordInput.type === "password";
-      passwordInput.type = isHidden ? "text" : "password";
-      togglePassword.textContent = isHidden ? "Hide password" : "Show password";
-      passwordInput.focus();
+    var posRef = 0, focusRef = 0, scale = 1, tween = null;
+    var drag = null, wheelTimer = null, autoTimer = null;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function layout(pos){
+      if (!count) return;
+      var dir = opts.tiltDirection === 'left' ? -1 : 1;
+      for (var i = 0; i < count; i++){
+        var el = cards[i];
+        var d = i - pos;
+        if (opts.loop && count > 1){
+          d = ((d % count) + count) % count;
+          if (d > count / 2) d -= count;
+        }
+        var back = Math.max(0, d);
+        var az = Math.abs(d);
+        var shown = az <= opts.visibleCards + 0.5;
+
+        var tz = -opts.depth * d;
+        var tx = dir * opts.spread * d;
+        var ry = dir * opts.tilt * clamp(d, 0, 1);
+
+        var opacity = d < 0 ? Math.max(0, 1 + d) : 1;
+        if (!shown) opacity = 0;
+
+        var brightness = Math.max(0.35, 1 - back * opts.falloff);
+        var blurPx = opts.blur > 0 ? Math.min(opts.blur, (back / Math.max(1, opts.visibleCards)) * opts.blur) : 0;
+        var zi = Math.round(2000 - d * 20);
+
+        el.style.transform = 'translate(-50%, -50%) scale(' + scale + ') translateX(' + tx.toFixed(2) + 'px) translateZ(' + tz.toFixed(2) + 'px) rotateY(' + ry.toFixed(3) + 'deg)';
+        el.style.opacity = opacity.toFixed(3);
+        el.style.filter = 'brightness(' + brightness.toFixed(3) + ') blur(' + blurPx.toFixed(2) + 'px)';
+        el.style.zIndex = zi;
+        el.style.pointerEvents = (shown && opacity > 0.05) ? 'auto' : 'none';
+
+        overlays[i].style.opacity = clamp(back * opts.falloff * 1.1, 0, 0.7).toFixed(3);
+      }
+    }
+
+    function notify(idx){
+      dots.forEach(function(dot, i){ dot.classList.toggle('is-active', i === idx); });
+      if (typeof opts.onChange === 'function') opts.onChange(idx, data[idx]);
+    }
+
+    function tweenTo(target, animate){
+      if (tween) tween.kill();
+      var proxy = { p: posRef };
+      var dur = (animate && !reduced) ? opts.duration / 1000 : 0;
+      if (window.gsap){
+        tween = gsap.to(proxy, {
+          p: target, duration: dur, ease: opts.ease,
+          onUpdate: function(){ posRef = proxy.p; layout(proxy.p); },
+          onComplete: function(){ if (count > 0) posRef = ((posRef % count) + count) % count; layout(posRef); }
+        });
+      } else {
+        posRef = target;
+        if (count > 0) posRef = ((posRef % count) + count) % count;
+        layout(posRef);
+      }
+    }
+
+    function setFocus(rawIndex, animate){
+      if (!count) return;
+      var idx = opts.loop ? ((rawIndex % count) + count) % count : clamp(rawIndex, 0, count - 1);
+      var delta = idx - posRef;
+      if (opts.loop && count > 1){
+        delta = ((delta % count) + count) % count;
+        if (delta > count / 2) delta -= count;
+      }
+      tweenTo(posRef + delta, animate);
+      if (idx !== focusRef){
+        focusRef = idx;
+        notify(idx);
+      }
+    }
+
+    function navigateBy(step){ setFocus(focusRef + step, true); }
+
+    var ro = new ResizeObserver(function(entries){
+      var w = entries[0].contentRect.width;
+      var needed = opts.cardWidth + Math.abs(opts.spread) * 2 + 120;
+      scale = clamp(w / needed, 0.4, 1);
+      layout(posRef);
+    });
+    ro.observe(root);
+
+    root.addEventListener('wheel', function(e){
+      if (count < 2) return;
+      e.preventDefault();
+      if (tween) tween.kill();
+      var raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      var delta = e.deltaMode === 1 ? raw * 24 : raw;
+      var step = clamp(delta / (opts.cardWidth * 0.9), -0.6, 0.6);
+      posRef += step;
+      layout(posRef);
+      if (wheelTimer) clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(function(){ setFocus(Math.round(posRef), true); }, 130);
+    }, { passive: false });
+
+    root.addEventListener('pointerdown', function(e){
+      if (count < 2) return;
+      if (tween) tween.kill();
+      drag = { x: e.clientX, startPos: posRef, lastX: e.clientX, lastT: performance.now(), v: 0, moved: false, id: e.pointerId };
+    });
+    root.addEventListener('pointermove', function(e){
+      if (!drag) return;
+      var stepPx = Math.max(opts.cardWidth * 0.55 * scale, 40);
+      var dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 4){
+        drag.moved = true;
+        try { root.setPointerCapture(drag.id); } catch(err){}
+      }
+      if (!drag.moved) return;
+      var now = performance.now();
+      var dt = Math.max(now - drag.lastT, 1);
+      drag.v = (e.clientX - drag.lastX) / dt;
+      drag.lastX = e.clientX;
+      drag.lastT = now;
+      posRef = drag.startPos - dx / stepPx;
+      layout(posRef);
+    });
+    function endDrag(){
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      var stepPx = Math.max(opts.cardWidth * 0.55 * scale, 40);
+      var projected = posRef - (d.v * 180) / stepPx;
+      setFocus(Math.round(projected), true);
+    }
+    root.addEventListener('pointerup', endDrag);
+    root.addEventListener('pointercancel', endDrag);
+
+    root.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); navigateBy(-1); }
+      else if (e.key === 'ArrowRight'){ e.preventDefault(); navigateBy(1); }
     });
 
-    vaultLogout.addEventListener("click", lockVault);
-  </script>
+    var dots = [];
+    if (opts.showControls && count > 1){
+      var prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'depth-carousel__arrow depth-carousel__arrow--prev';
+      prevBtn.setAttribute('aria-label', 'Previous slide');
+      prevBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      prevBtn.addEventListener('click', function(){ navigateBy(-1); });
+
+      var nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'depth-carousel__arrow depth-carousel__arrow--next';
+      nextBtn.setAttribute('aria-label', 'Next slide');
+      nextBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      nextBtn.addEventListener('click', function(){ navigateBy(1); });
+
+      root.appendChild(prevBtn);
+      root.appendChild(nextBtn);
+    }
+
+    if (opts.showIndicators && count > 1){
+      var dotsWrap = document.createElement('div');
+      dotsWrap.className = 'depth-carousel__dots';
+      dotsWrap.setAttribute('role', 'tablist');
+      data.forEach(function(_, i){
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'depth-carousel__dot' + (i === 0 ? ' is-active' : '');
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        dot.addEventListener('click', function(){ setFocus(i, true); });
+        dotsWrap.appendChild(dot);
+        dots.push(dot);
+      });
+      root.appendChild(dotsWrap);
+    }
+
+    if (opts.autoplay && !reduced && count > 1){
+      var hovered = false, focused = false;
+      function start(){
+        stop();
+        autoTimer = setInterval(function(){ if (!hovered && !focused) navigateBy(1); }, Math.max(opts.autoplayDelay, 600));
+      }
+      function stop(){ if (autoTimer) clearInterval(autoTimer); autoTimer = null; }
+      root.addEventListener('mouseenter', function(){ hovered = true; });
+      root.addEventListener('mouseleave', function(){ hovered = false; });
+      root.addEventListener('focusin', function(){ focused = true; });
+      root.addEventListener('focusout', function(){ focused = false; });
+      start();
+    }
+
+    container.appendChild(root);
+    layout(posRef);
+    if (dots.length) notify(0);
+  }
+
+  /* =========================================================================
+     DecryptedText — vanilla JS/CSS port of the React Bits component.
+     No 'motion' dependency needed: plain spans + setInterval scrambling.
+  ========================================================================= */
+  function DecryptedText(el, options){
+    var opts = Object.assign({
+      text: '',
+      speed: 50,
+      maxIterations: 10,
+      sequential: false,
+      revealDirection: 'start',
+      useOriginalCharsOnly: false,
+      characters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+',
+      className: 'decrypted-char',
+      encryptedClassName: 'encrypted-char',
+      animateOn: 'hover'
+    }, options || {});
+
+    var text = opts.text;
+    var chars = text.split('');
+    el.style.whiteSpace = 'pre-wrap';
+    el.setAttribute('aria-label', text);
+    el.setAttribute('role', 'text');
+
+    var spans = chars.map(function(c){
+      var s = document.createElement('span');
+      s.textContent = c;
+      s.className = opts.encryptedClassName;
+      el.appendChild(s);
+      return s;
+    });
+
+    var availableChars = opts.useOriginalCharsOnly
+      ? Array.from(new Set(chars.filter(function(c){ return c !== ' ' && c !== '\n'; })))
+      : opts.characters.split('');
+
+    function randChar(){ return availableChars[Math.floor(Math.random() * availableChars.length)] || ' '; }
+    function isStatic(c){ return c === ' ' || c === '\n' || c === '\t'; }
+
+    function computeOrder(len){
+      var order = [];
+      if (opts.revealDirection === 'start'){
+        for (var i = 0; i < len; i++) order.push(i);
+      } else if (opts.revealDirection === 'end'){
+        for (var i = len - 1; i >= 0; i--) order.push(i);
+      } else {
+        var middle = Math.floor(len / 2), offset = 0;
+        while (order.length < len){
+          if (offset % 2 === 0){ var idx = middle + offset / 2; if (idx >= 0 && idx < len) order.push(idx); }
+          else { var idx2 = middle - Math.ceil(offset / 2); if (idx2 >= 0 && idx2 < len) order.push(idx2); }
+          offset++;
+        }
+      }
+      return order;
+    }
+
+    var interval = null, animating = false;
+
+    function paint(revealedSet){
+      for (var i = 0; i < chars.length; i++){
+        if (isStatic(chars[i])){ spans[i].textContent = chars[i]; continue; }
+        if (revealedSet.has(i)){
+          spans[i].textContent = chars[i];
+          spans[i].className = opts.className;
+        } else {
+          spans[i].textContent = randChar();
+          spans[i].className = opts.encryptedClassName;
+        }
+      }
+    }
+
+    function runSequential(){
+      var order = computeOrder(chars.length);
+      var pointer = 0;
+      var revealed = new Set();
+      animating = true;
+      clearInterval(interval);
+      interval = setInterval(function(){
+        if (pointer >= order.length){
+          clearInterval(interval);
+          animating = false;
+          return;
+        }
+        revealed.add(order[pointer++]);
+        paint(revealed);
+      }, opts.speed);
+    }
+
+    function runNonSequential(){
+      var iter = 0;
+      var empty = new Set();
+      animating = true;
+      clearInterval(interval);
+      interval = setInterval(function(){
+        paint(empty);
+        iter++;
+        if (iter >= opts.maxIterations){
+          clearInterval(interval);
+          animating = false;
+          var full = new Set(chars.map(function(_, i){ return i; }));
+          paint(full);
+        }
+      }, opts.speed);
+    }
+
+    function trigger(){
+      if (animating) return;
+      if (opts.sequential) runSequential(); else runNonSequential();
+    }
+
+    if (opts.animateOn === 'view'){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting){
+            trigger();
+            io.unobserve(el);
+          }
+        });
+      }, { threshold: 0.2 });
+      io.observe(el);
+    } else if (opts.animateOn === 'hover'){
+      el.addEventListener('mouseenter', trigger);
+    } else if (opts.animateOn === 'click'){
+      paint(new Set());
+      el.addEventListener('click', trigger);
+    }
+
+    this.trigger = trigger;
+  }
+
+  /* =========================================================================
+     Vault-themed placeholder artwork (inline SVG, orange / ink / white)
+     — swap the image values below for real photos any time.
+  ========================================================================= */
+  function vaultSVG(seed, glyph){
+    var hueShift = (seed * 37) % 40;
+    var bg = 'hsl(' + (14 + hueShift) + ', 20%, ' + (10 + (seed % 3) * 3) + '%)';
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">' +
+      '<rect width="800" height="1000" fill="' + bg + '"/>' +
+      '<g opacity="0.9">' +
+      '<circle cx="400" cy="430" r="220" fill="none" stroke="
+#ff4d1c" stroke-width="3" opacity="0.55"/>' +
+      '<circle cx="400" cy="430" r="150" fill="none" stroke="
+#ff4d1c" stroke-width="1.5" opacity="0.35"/>' +
+      '<rect x="330" y="360" width="140" height="140" rx="14" fill="none" stroke="
+#ff4d1c" stroke-width="2"/>' +
+      '</g>' +
+      '<text x="400" y="450" font-family="IBM Plex Mono, monospace" font-size="64" fill="
+#ff5a26" text-anchor="middle">' + glyph + '</text>' +
+      '<text x="400" y="900" font-family="IBM Plex Mono, monospace" font-size="20" fill="
+#ffffff" text-anchor="middle" opacity="0.7">FILE — ' + String(seed).padStart(3,'0') + '</text>' +
+      '</svg>'
+    );
+  }
+
+  var vaultItems = [
+    { key: '001', name: 'Ledger Vol. I',      note: 'Restricted / Tier 1' },
+    { key: '014', name: 'North Deposit',      note: 'Restricted / Tier 2' },
+    { key: '027', name: 'Field Correspondence', note: 'Sealed until 2031' },
+    { key: '033', name: 'Cartography Set',    note: 'Restricted / Tier 1' },
+    { key: '048', name: 'Founders\u2019 Journal', note: 'Sealed until 2028' },
+    { key: '052', name: 'Site Photographs',   note: 'Restricted / Tier 3' }
+  ];
+
+  var clueText =
+"Somewhere between the roads we chose\n" +
+"and the ones we were too afraid to take,\n" +
+"there are moments waiting for us\u2014\n" +
+"quietly, patiently,\n" +
+"as if they have always known our name.\n" +
+"Perhaps that is what serendipity truly is.\n" +
+"Not a coincidence,\n" +
+"but a secret written into the universe\n" +
+"long before we arrived.\n" +
+"A stranger who feels strangely familiar.\n" +
+"A door opened on the wrong day\n" +
+"that leads you exactly where you needed to be.\n" +
+"A goodbye that breaks your heart\n" +
+"only to make room for something\n" +
+"you never knew you were missing.\n" +
+"We spend so much of our lives\n" +
+"searching for answers,\n" +
+"chasing people, places, dreams\u2014\n" +
+"believing that everything beautiful\n" +
+"must be found on purpose.\n" +
+"But maybe some things\n" +
+"are meant to find us.\n" +
+"Maybe the universe hides its sweetest gifts\n" +
+"inside accidents,\n" +
+"mistakes,\n" +
+"missed trains,\n" +
+"unexpected meetings,\n" +
+"and endings we thought were tragedies.\n" +
+"And perhaps, years from now,\n" +
+"when we look back at the pieces of our life,\n" +
+"we will realize\u2014\n" +
+"the moments we called random\n" +
+"were never random at all.\n" +
+"They were little stars\n" +
+"quietly falling into place.\n" +
+"And we were simply lucky enough\n" +
+"to be standing underneath them.";
+
+  var carouselData = vaultItems.map(function(it, i){
+    return { image: vaultSVG(i + 1, it.key.replace(/^0+/, '') || '0'), alt: it.name, label: it.key + ' — ' + it.name };
+  });
+
+  /* =========================================================================
+     Wire everything up: password gate, flap headers, carousel, item grid.
+  ========================================================================= */
+
+  // ---- CHANGE THIS to set your own password ----
+  var VAULT_PASSWORD = 'JANUARY';
+
+  var lockScreen   = document.getElementById('lockScreen');
+  var vaultContent = document.getElementById('vaultContent');
+  var lockForm     = document.getElementById('lockForm');
+  var pwField      = document.getElementById('pwField');
+  var pwInput      = document.getElementById('pw');
+  var lockErr      = document.getElementById('lockErr');
+  var lockBtn      = document.getElementById('lockBtn');
+  var puzzleSection = document.getElementById('puzzleSection');
+  var monthGrid = document.getElementById('monthGrid');
+
+  var statusFlapInstance = null;
+  var carouselBuilt = false;
+  var clueBuilt = false;
+  var puzzleSolved = false;
+
+  // ---- Generate month grid for puzzle ----
+  var months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  months.forEach(function(month, index){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'month-btn';
+    btn.textContent = month;
+    btn.dataset.month = index;
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      handleMonthClick(index, btn);
+    });
+    monthGrid.appendChild(btn);
+  });
+
+  function handleMonthClick(monthIndex, btnEl){
+    if (puzzleSolved) return;
+    
+    // Correct answer: January (index 0)
+    if (monthIndex === 0){
+      btnEl.classList.add('correct');
+      puzzleSolved = true;
+      setTimeout(function(){
+        puzzleSection.classList.add('puzzle-hidden');
+        lockForm.style.display = 'flex';
+        pwInput.focus();
+      }, 500);
+    } else {
+      btnEl.classList.add('incorrect');
+      setTimeout(function(){
+        btnEl.classList.remove('incorrect');
+      }, 500);
+    }
+  }
+
+  new SplitFlapText(document.getElementById('lockFlap'), {
+    words: ['ENTER CODE', 'VAULT LOCKED', 'ID REQUIRED'],
+    fontSize: 26,
+    flipDuration: 0.11,
+    stagger: 0.05,
+    cycleDelay: 2200,
+    tileColor: '
+#141414',
+    textColor: '
+#ff5a26',
+    padTo: 12
+  });
+
+  function unlock(){
+    lockScreen.classList.add('is-hidden');
+    vaultContent.classList.add('is-visible');
+
+    if (!statusFlapInstance){
+      statusFlapInstance = new SplitFlapText(document.getElementById('statusFlap'), {
+        words: ['ACCESS GRANTED', 'VAULT OPEN', 'SESSION ACTIVE'],
+        fontSize: 34,
+        flipDuration: 0.12,
+        stagger: 0.05,
+        cycleDelay: 2600,
+        tileColor: '
+#141414',
+        textColor: '
+#ff5a26',
+        padTo: 14
+      });
+    }
+
+    if (!carouselBuilt){
+      DepthCarousel(document.getElementById('carouselShell'), {
+        items: carouselData,
+        cardWidth: 250,
+        cardHeight: 330,
+        radius: 16,
+        tint: '
+#1a1a1a',
+        depth: 180,
+        spread: 78,
+        tilt: 20,
+        tiltDirection: 'right',
+        perspective: 1300,
+        visibleCards: 4,
+        falloff: 0.18,
+        blur: 5,
+        autoplay: true,
+        autoplayDelay: 3400,
+        loop: true
+      });
+      carouselBuilt = true;
+    }
+
+    if (!clueBuilt){
+      new DecryptedText(document.getElementById('clueText'), {
+        text: clueText,
+        animateOn: 'view',
+        sequential: true,
+        revealDirection: 'start',
+        speed: 9,
+        characters: '01#*+-·:;/\\<>ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+        className: 'decrypted-char',
+        encryptedClassName: 'encrypted-char'
+      });
+      clueBuilt = true;
+    }
+
+    buildItemGrid();
+  }
+
+  function buildItemGrid(){
+    var grid = document.getElementById('itemGrid');
+    if (grid.dataset.built) return;
+    grid.dataset.built = '1';
+    vaultItems.forEach(function(item){
+      var card = document.createElement('div');
+      card.className = 'item-card';
+      card.innerHTML =
+        '<span class="idx">FILE ' + item.key + '</span>' +
+        '<span class="name">' + item.name + '</span>' +
+        '<span class="meta">' + item.note + '</span>';
+      grid.appendChild(card);
+    });
+  }
+
+  lockForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var value = pwInput.value.trim();
+    if (value === VAULT_PASSWORD){
+      lockErr.textContent = '';
+      pwField.classList.remove('is-error');
+      unlock();
+    } else {
+      lockErr.textContent = 'Incorrect code — try again';
+      pwField.classList.remove('is-error');
+      void pwField.offsetWidth;
+      pwField.classList.add('is-error');
+      pwInput.value = '';
+      pwInput.focus();
+    }
+  });
+
+  lockBtn.addEventListener('click', function(){
+    lockScreen.classList.remove('is-hidden');
+    vaultContent.classList.remove('is-visible');
+    pwInput.value = '';
+    lockErr.textContent = '';
+    
+    // Reset puzzle state
+    puzzleSolved = false;
+    puzzleSection.classList.remove('puzzle-hidden');
+    lockForm.style.display = 'none';
+    monthGrid.querySelectorAll('.month-btn').forEach(function(btn){
+      btn.classList.remove('correct', 'incorrect');
+    });
+    
+    setTimeout(function(){ pwInput.focus(); }, 400);
+  });
+
+})();
+</script>
 </body>
 </html>
