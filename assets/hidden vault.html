@@ -119,12 +119,14 @@ Claude finished the response
     opacity:0;
     transform: translateY(8px);
     pointer-events:none;
+    display:none;
     transition: opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1);
   }
   .clue-box.is-visible{
     opacity:1;
     transform: translateY(0);
     pointer-events:auto;
+    display:block;
   }
   .clue-number{
     font-family:'IBM Plex Mono', monospace;
@@ -161,13 +163,14 @@ Claude finished the response
   .puzzle-btn:disabled{ opacity:0.5; cursor:not-allowed; }
 
   .puzzle-final{
-    display:flex; flex-direction:column; align-items:center; gap:20px;
+    display:none; flex-direction:column; align-items:center; gap:20px;
     opacity:0;
     pointer-events:none;
     transform: translateY(8px);
     transition: opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1);
   }
   .puzzle-final.is-visible{
+    display:flex;
     opacity:1;
     pointer-events:auto;
     transform: translateY(0);
@@ -682,6 +685,14 @@ Claude finished the response
       <div class="puzzle-nav" id="puzzleNav">
         <button class="puzzle-btn" id="puzzleNextBtn" type="button">Reveal Next Clue</button>
       </div>
+
+      <script>
+      // Force show first clue immediately
+      (function(){
+        var clue1 = document.getElementById('clue1Box');
+        if (clue1) clue1.classList.add('is-visible');
+      })();
+      </script>
 
       <!-- Final question & answer section (appears after all clues) -->
       <div class="puzzle-final" id="puzzleFinal">
@@ -1466,8 +1477,19 @@ Claude finished the response
   }
 
   // Initialize: show first clue
-  showOnlyClue(0);
-  clueNextBtn.addEventListener('click', advanceClue);
+  try {
+    showOnlyClue(0);
+  } catch(e) {
+    console.error('showOnlyClue failed:', e);
+    // Fallback: manually show first clue
+    if (clueBoxes[0]) clueBoxes[0].classList.add('is-visible');
+  }
+  
+  try {
+    clueNextBtn.addEventListener('click', advanceClue);
+  } catch(e) {
+    console.error('addEventListener failed:', e);
+  }
 
   // Handle puzzle answer submission
   puzzleAnswerForm.addEventListener('submit', function(e){
@@ -1622,6 +1644,14 @@ Claude finished the response
   });
 
 })();
+
+// Final fallback: ensure first clue is visible
+window.addEventListener('DOMContentLoaded', function(){
+  var clue1 = document.getElementById('clue1Box');
+  if (clue1 && !clue1.classList.contains('is-visible')) {
+    clue1.classList.add('is-visible');
+  }
+});
 </script>
 </body>
 </html>
