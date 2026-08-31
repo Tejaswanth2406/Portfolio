@@ -98,7 +98,7 @@ Claude finished the response
     pointer-events: none;
   }
 
-  /* ============ PUZZLE CHALLENGE ============ */
+  /* ============ PUZZLE CHALLENGE — PROGRESSIVE CLUES ============ */
   .puzzle-section{
     display:flex; flex-direction:column; align-items:center; gap:28px;
     opacity:1;
@@ -110,55 +110,118 @@ Claude finished the response
     transform: translateY(-8px);
   }
 
-  .puzzle-question{
-    font-size: clamp(16px, 2vw, 18px);
-    color: var(--ink);
-    text-align:center;
-    max-width: 400px;
-    line-height:1.5;
+  .clue-box{
+    background: #fafaf8;
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: clamp(20px, 4vw, 32px);
+    max-width: 520px;
+    opacity:0;
+    transform: translateY(8px);
+    transition: opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1);
   }
-  .puzzle-question .hint{
-    font-weight:600;
+  .clue-box.is-visible{
+    opacity:1;
+    transform: translateY(0);
+  }
+  .clue-number{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.14em;
     color: var(--orange);
+    margin-bottom: 12px;
+    font-weight:600;
+  }
+  .clue-text{
+    font-size: clamp(15px, 1.8vw, 17px);
+    line-height:1.7;
+    color: var(--ink);
+    margin-bottom: 20px;
   }
 
-  .month-grid{
-    display:grid;
-    grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
-    gap: 10px;
-    max-width: 380px;
+  .puzzle-nav{
+    display:flex; gap:12px; justify-content:center;
   }
-  .month-btn{
-    aspect-ratio:1;
-    border: 2px solid var(--hairline);
-    background: var(--paper);
-    color: var(--ink);
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 13px;
+  .puzzle-btn{
+    font-family:'Space Grotesk', sans-serif;
     font-weight:600;
-    letter-spacing:0.04em;
-    border-radius: 8px;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    background: var(--ink);
+    color:#fff;
+    border:none;
+    padding: 11px 22px;
+    border-radius: 999px;
     cursor:pointer;
-    transition: all .25s ease;
+    transition: transform .3s cubic-bezier(.22,1,.36,1), background .3s ease;
   }
-  .month-btn:hover{ 
-    border-color: var(--orange);
-    background: #fff7f4;
+  .puzzle-btn:hover{ transform: translateY(-2px); background: var(--orange); }
+  .puzzle-btn:active{ transform: translateY(0); }
+  .puzzle-btn:disabled{ opacity:0.5; cursor:not-allowed; }
+
+  .puzzle-final{
+    display:flex; flex-direction:column; align-items:center; gap:20px;
+    opacity:0;
+    pointer-events:none;
+    transform: translateY(8px);
+    transition: opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1);
   }
-  .month-btn.incorrect{
+  .puzzle-final.is-visible{
+    opacity:1;
+    pointer-events:auto;
+    transform: translateY(0);
+  }
+  .puzzle-final-question{
+    font-size: clamp(15px, 1.8vw, 17px);
+    line-height:1.7;
+    color: var(--ink);
+    text-align:center;
+    max-width: 520px;
+    margin-bottom:8px;
+  }
+  .puzzle-final-answer{
+    background: var(--tile);
+    border-left: 3px solid var(--orange);
+    padding: 16px 20px;
+    border-radius: 6px;
+    color:#f2ede4;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 14px;
+    line-height:1.6;
+    max-width: 520px;
+    margin-bottom: 18px;
+  }
+
+  .puzzle-input-field{
+    width: min(360px, 86vw);
+    position: relative;
+  }
+  .puzzle-input-field input{
+    width:100%;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    text-align:center;
+    padding: 12px 12px 10px;
+    border: none;
+    border-bottom: 1.5px solid var(--hairline);
+    background: transparent;
+    color: var(--ink);
+    outline:none;
+    transition: border-color .25s ease;
+  }
+  .puzzle-input-field input::placeholder{ color: #c9c5bd; }
+  .puzzle-input-field input:focus{ border-color: var(--orange); }
+  .puzzle-input-field.is-error input{
     animation: shake .42s cubic-bezier(.36,.07,.19,.97);
     border-color: var(--orange);
   }
-  .month-btn.correct{
-    background: var(--orange);
-    color:#fff;
-    border-color: var(--orange);
-  }
 
-  .puzzle-hint{
+  .puzzle-error{
     font-family:'IBM Plex Mono', monospace;
     font-size: 11px;
-    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+    color: var(--orange);
+    height: 14px;
     text-align:center;
   }
 
@@ -595,13 +658,43 @@ Claude finished the response
       <div id="lockFlap"></div>
     </div>
 
-    <!-- ============ PUZZLE CHALLENGE (appears first) ============ -->
+    <!-- ============ PUZZLE CHALLENGE: 3 CLUES PROGRESSION ============ -->
     <div class="puzzle-section" id="puzzleSection">
-      <div class="puzzle-question">
-        First, solve the challenge: <span class="hint">Which month begins the year?</span>
+      <!-- Clue progression boxes -->
+      <div class="clue-box" id="clue1Box">
+        <div class="clue-number">CLUE · 001</div>
+        <div class="clue-text">I mark the threshold where one year falls away and another awakens. I am both an ending and a beginning, a mirror reflecting past and future simultaneously. The Romans honored me with a god who watches both directions at once.</div>
       </div>
-      <div class="month-grid" id="monthGrid"></div>
-      <div class="puzzle-hint">Click the correct month to proceed</div>
+
+      <div class="clue-box" id="clue2Box">
+        <div class="clue-number">CLUE · 002</div>
+        <div class="clue-text">Calendars bend to my will—I stand first among twelve. Resolutions are born beneath my gaze. Winter's icy grip still holds me, yet I carry the promise of spring. The new year draws its first breath only when I arrive.</div>
+      </div>
+
+      <div class="clue-box" id="clue3Box">
+        <div class="clue-number">CLUE · 003</div>
+        <div class="clue-text">Riddle: I am named after a deity with two faces, one looking back at what was lost, one looking forward to what might be gained. I am the first sentinel in the circle of time. Centuries of humans have made wishes beneath my first day. What month am I?</div>
+      </div>
+
+      <!-- Navigation between clues -->
+      <div class="puzzle-nav" id="puzzleNav">
+        <button class="puzzle-btn" id="puzzleNextBtn" type="button">Reveal Next Clue</button>
+      </div>
+
+      <!-- Final question & answer section (appears after all clues) -->
+      <div class="puzzle-final" id="puzzleFinal">
+        <div class="puzzle-final-question">
+          <strong>The riddle is solved. The answer line is revealed:</strong>
+        </div>
+        <div class="puzzle-final-answer">
+          Named after Janus, the Roman god of beginnings and endings, this month ushers in the year. Resolutions are made beneath its cold stars. Hope is kindled in its darkness. The name carries ancient echoes of new beginnings. The month that opens every calendar is JANUARY.
+        </div>
+        <div class="puzzle-final-question">Now you know what to enter.</div>
+        <form class="puzzle-input-field" id="puzzleAnswerForm">
+          <input type="text" id="puzzleAnswer" placeholder="Enter your answer" autocomplete="off" spellcheck="false" />
+        </form>
+        <div class="puzzle-error" id="puzzleAnswerErr" role="alert"></div>
+      </div>
     </div>
 
     <!-- ============ PASSWORD FORM (appears after puzzle is solved) ============ -->
@@ -1317,7 +1410,6 @@ Claude finished the response
      Wire everything up: password gate, flap headers, carousel, item grid.
   ========================================================================= */
 
-  // ---- CHANGE THIS to set your own password ----
   var VAULT_PASSWORD = 'JANUARY';
 
   var lockScreen   = document.getElementById('lockScreen');
@@ -1328,34 +1420,59 @@ Claude finished the response
   var lockErr      = document.getElementById('lockErr');
   var lockBtn      = document.getElementById('lockBtn');
   var puzzleSection = document.getElementById('puzzleSection');
-  var monthGrid = document.getElementById('monthGrid');
 
   var statusFlapInstance = null;
   var carouselBuilt = false;
   var clueBuilt = false;
   var puzzleSolved = false;
+  var currentClueIndex = 0;
 
-  // ---- Generate month grid for puzzle ----
-  var months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-  months.forEach(function(month, index){
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'month-btn';
-    btn.textContent = month;
-    btn.dataset.month = index;
-    btn.addEventListener('click', function(e){
-      e.preventDefault();
-      handleMonthClick(index, btn);
-    });
-    monthGrid.appendChild(btn);
-  });
+  // ---- Puzzle progression system ----
+  var clueBoxes = [
+    document.getElementById('clue1Box'),
+    document.getElementById('clue2Box'),
+    document.getElementById('clue3Box')
+  ];
+  var clueNextBtn = document.getElementById('puzzleNextBtn');
+  var puzzleFinal = document.getElementById('puzzleFinal');
+  var puzzleAnswerForm = document.getElementById('puzzleAnswerForm');
+  var puzzleAnswerInput = document.getElementById('puzzleAnswer');
+  var puzzleAnswerErr = document.getElementById('puzzleAnswerErr');
+  var puzzleInputField = document.querySelector('.puzzle-input-field');
 
-  function handleMonthClick(monthIndex, btnEl){
-    if (puzzleSolved) return;
+  // Show first clue immediately
+  function showClue(index){
+    if (index < 3){
+      clueBoxes[index].classList.add('is-visible');
+      currentClueIndex = index;
+    }
+  }
+
+  function advanceClue(){
+    currentClueIndex++;
+    if (currentClueIndex < 3){
+      showClue(currentClueIndex);
+    } else {
+      // All clues revealed, show final answer section
+      clueNextBtn.style.display = 'none';
+      puzzleFinal.classList.add('is-visible');
+      setTimeout(function(){ puzzleAnswerInput.focus(); }, 500);
+    }
+  }
+
+  // Initialize: show first clue
+  showClue(0);
+  clueNextBtn.addEventListener('click', advanceClue);
+
+  // Handle puzzle answer submission
+  puzzleAnswerForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var answer = puzzleAnswerInput.value.trim().toUpperCase();
     
-    // Correct answer: January (index 0)
-    if (monthIndex === 0){
-      btnEl.classList.add('correct');
+    // Accept "JANUARY" or common variations
+    if (answer === 'JANUARY' || answer === 'JAN'){
+      puzzleAnswerErr.textContent = '';
+      puzzleInputField.classList.remove('is-error');
       puzzleSolved = true;
       setTimeout(function(){
         puzzleSection.classList.add('puzzle-hidden');
@@ -1363,12 +1480,14 @@ Claude finished the response
         pwInput.focus();
       }, 500);
     } else {
-      btnEl.classList.add('incorrect');
-      setTimeout(function(){
-        btnEl.classList.remove('incorrect');
-      }, 500);
+      puzzleAnswerErr.textContent = 'Incorrect answer — re-read the clues carefully';
+      puzzleInputField.classList.remove('is-error');
+      void puzzleInputField.offsetWidth;
+      puzzleInputField.classList.add('is-error');
+      puzzleAnswerInput.value = '';
+      puzzleAnswerInput.focus();
     }
-  }
+  });
 
   new SplitFlapText(document.getElementById('lockFlap'), {
     words: ['ENTER CODE', 'VAULT LOCKED', 'ID REQUIRED'],
@@ -1482,13 +1601,20 @@ Claude finished the response
     
     // Reset puzzle state
     puzzleSolved = false;
+    currentClueIndex = 0;
     puzzleSection.classList.remove('puzzle-hidden');
     lockForm.style.display = 'none';
-    monthGrid.querySelectorAll('.month-btn').forEach(function(btn){
-      btn.classList.remove('correct', 'incorrect');
-    });
+    puzzleFinal.classList.remove('is-visible');
+    puzzleAnswerErr.textContent = '';
+    puzzleAnswerInput.value = '';
+    puzzleInputField.classList.remove('is-error');
+    clueNextBtn.style.display = 'block';
     
-    setTimeout(function(){ pwInput.focus(); }, 400);
+    // Reset clue visibility
+    clueBoxes.forEach(function(clue){ clue.classList.remove('is-visible'); });
+    showClue(0);
+    
+    setTimeout(function(){ clueNextBtn.focus(); }, 400);
   });
 
 })();
