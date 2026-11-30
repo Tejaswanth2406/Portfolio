@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -30,6 +30,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&display=swap"
     rel="stylesheet" />
+  <link rel="stylesheet" href="./src/features/research/research-publications.css" />
   <script>
     if (sessionStorage.getItem('introPlayed')) {
       document.documentElement.classList.add('skip-intro');
@@ -2068,15 +2069,6 @@
       line-height: 1.6;
     }
 
-    .quote-author {
-      display: block;
-      margin-top: 10px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--ink-45);
-      text-transform: none;
-    }
-
     /* EDITORIAL / MAGAZINE STYLE */
     #editorial {
       background: var(--bg-card);
@@ -2092,8 +2084,7 @@
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: minmax(280px, 0.46fr) minmax(0, 1fr);
-      gap: 44px;
+      grid-template-columns: minmax(0, 1fr);
       align-items: center;
     }
 
@@ -2109,42 +2100,6 @@
       transition: transform .9s cubic-bezier(.2,.9,.22,1), opacity .6s;
       box-shadow: 0 40px 120px rgba(0,0,0,.18);
       will-change: transform;
-    }
-
-    .editorial-copy {
-      position: relative;
-      z-index: 3;
-      padding: 28px 8px;
-      mix-blend-mode: difference;
-    }
-
-    #editorial .section-eyebrow {
-      color: #fff;
-      border-color: rgba(255, 255, 255, .18);
-    }
-
-    #editorial .section-eyebrow::after {
-      background: rgba(255, 255, 255, .16);
-    }
-
-    .editorial-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(34px, 5vw, 82px);
-      line-height: .98;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 20px;
-      letter-spacing: -0.02em;
-      transform-origin: left top;
-    }
-
-    .editorial-sub {
-      font-family: 'Crimson Pro', serif;
-      color: rgba(255, 255, 255, .72);
-      font-size: clamp(18px, 2vw, 28px);
-      max-width: 480px;
-      line-height: 1.8;
-      margin-top: 6px;
     }
 
     .editorial-quote-panel {
@@ -2165,11 +2120,6 @@
       line-height: 1.08;
       letter-spacing: 0;
       max-width: 760px;
-    }
-
-    .editorial-quote-panel .quote-author {
-      color: rgba(255, 255, 255, .68);
-      margin-top: 28px;
     }
 
     .resume-section {
@@ -2640,7 +2590,6 @@
     @media (max-width: 1024px) {
       .editorial-wrap { grid-template-columns: 1fr; text-align: center; }
       .editorial-graphic { right: -40%; top: -30%; width: 220vmax; height: 220vmax; }
-      .editorial-title { font-size: clamp(28px, 10vw, 72px); }
       .manifesto-grid { grid-template-columns: 1fr; }
       .resume-section {
         grid-template-columns: 220px 1fr;
@@ -2656,8 +2605,6 @@
     @media (max-width: 640px) {
       #editorial { padding: 56px 4% 48px; }
       .editorial-graphic { right: -60%; top: -50%; width: 300vmax; height: 300vmax; opacity: .98; }
-      .editorial-title { font-size: clamp(22px, 12vw, 42px); }
-      .editorial-sub { max-width: 100%; font-size: 13px; }
       .editorial-quote-panel { min-height: 360px; padding: 28px; }
       .editorial-quote-text { font-size: clamp(28px, 11vw, 44px); }
       .resume-section {
@@ -4162,15 +4109,12 @@
 
     /* ─── MOTION REVEAL SECTION ─── */
     #motion-reveal {
-      height: 100vh;
       width: 100%;
       position: relative;
       overflow: hidden;
       background: #000;
       z-index: 4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      min-height: 0;
     }
 
     .section-anchor {
@@ -4180,104 +4124,6 @@
       width: 1px;
       height: 1px;
       pointer-events: none;
-    }
-
-    .motion-container {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform: scale(1.2);
-      transition: transform 3.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    #motion-reveal.in-view .motion-container {
-      transform: scale(1);
-    }
-
-    .motion-container video {
-      width: 100%;
-      height: 100%;
-      -o-object-fit: cover;
-         object-fit: cover;
-      opacity: 0.55;
-      filter: contrast(1.1) brightness(0.8) saturate(0.8);
-    }
-
-    .motion-vignette {
-      position: absolute;
-      inset: 0;
-      background: #000;
-      pointer-events: none;
-      z-index: 2;
-      transition: background 3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    #motion-reveal.in-view .motion-vignette {
-      background: radial-gradient(circle at center, transparent 20%, rgba(0, 0, 0, 0.95) 100%);
-    }
-
-    .motion-content-wrap {
-      position: relative;
-      z-index: 10;
-      text-align: center;
-    }
-
-    .motion-heading {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(60px, 14vw, 220px);
-      font-weight: 400;
-      color: #fff;
-      line-height: 0.8;
-      letter-spacing: -0.04em;
-      text-transform: uppercase;
-      opacity: 0;
-      transform: translateY(100px);
-      transition: all 3s cubic-bezier(0.16, 1, 0.3, 1);
-      margin: 0;
-    }
-
-    #motion-reveal.in-view .motion-heading {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .motion-heading em {
-      font-family: inherit;
-      font-style: normal;
-      font-weight: inherit;
-      color: #fff;
-      -webkit-text-stroke: 0;
-      display: block;
-      margin-top: -10px;
-    }
-
-    .motion-tagline {
-      font-family: 'Syne', sans-serif;
-      font-weight: 600;
-      font-size: clamp(10px, 1.2vw, 13px);
-      letter-spacing: 0.8em;
-      text-transform: uppercase;
-      color: var(--gold-lt);
-      margin-top: 50px;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all 2.5s cubic-bezier(0.16, 1, 0.3, 1) 0.8s;
-    }
-
-    #motion-reveal.in-view .motion-tagline {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .motion-grain {
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-      opacity: 0.05;
-      pointer-events: none;
-      z-index: 6;
-      mix-blend-mode: overlay;
     }
 
     /* ─── RESEARCH LABORATORY ─── */
@@ -5566,19 +5412,19 @@
     #education,
     #eye-showcase,
     footer {
-      background: linear-gradient(180deg, #deeef9 0%, #eef6fc 50%, #f5fbff 100%);
+      background: #ffffff;
     }
 
     #methodology,
     #projects,
     #certifications,
     #toolkit {
-      background: linear-gradient(180deg, #6fc8f5 0%, #9dd5f5 40%, #c5e8fb 80%, #e4f4fc 100%);
+      background: #ffffff;
     }
 
     #experience,
     #contact {
-      background: linear-gradient(180deg, #eef6fc 0%, #f5fbff 55%, #ffffff 100%);
+      background: #ffffff;
     }
 
     #research-lab,
@@ -5586,13 +5432,8 @@
     #voyager-log,
     #voyager-ship {
       background:
-        linear-gradient(180deg, rgba(6, 31, 61, .95), rgba(13, 58, 110, .92), rgba(26, 95, 168, .90)),
         var(--bg-dark);
       color: white;
-    }
-
-    #motion-reveal {
-      background: var(--bg-dark);
     }
 
     .section-title,
@@ -5743,7 +5584,7 @@
     .cert-card:hover,
     .edu-card:hover,
     .tool-box:hover {
-      background: #f0f8ff;
+      background: #ffffff;
       border-color: rgba(41, 128, 217, .35);
       box-shadow: 0 24px 64px rgba(12, 45, 84, .12);
     }
@@ -5751,7 +5592,7 @@
     .pcard::before,
     .cert-bar,
     .fp-accent {
-      background: linear-gradient(90deg, var(--sky-deep), var(--sky-mid), var(--sky-light));
+      background: var(--sky);
     }
 
     .pcard-num,
@@ -5874,12 +5715,12 @@
     }
 
     .acard.dark {
-      background: rgba(13, 58, 110, .88);
+          background: #061f3d;
       border-color: var(--border);
     }
 
     .acard.dark:hover {
-      background: rgba(26, 95, 168, .88);
+      background: rgba(6, 31, 61, .9);
     }
 
     .acard.dark .ac-title {
@@ -5891,7 +5732,7 @@
     }
 
     .ac-icon-wrap {
-      background: rgba(41, 128, 217, .06);
+      background: rgba(6, 31, 61, .06);
       border-color: rgba(12, 45, 84, .08);
     }
 
@@ -5918,9 +5759,13 @@
 
     .t-cmd::before,
     .t-out,
-    .ls-n,
-    .ls-l {
+    .ls-n {
       color: var(--sky-pale);
+    }
+
+    #research-lab .ls-l {
+      color: #000;
+      opacity: 1;
     }
 
     #toolkit::before {
@@ -5935,8 +5780,8 @@
     }
 
     .ct-link:hover {
-      background: rgba(41, 128, 217, .08);
-      border-color: rgba(41, 128, 217, .24);
+      background: rgba(6, 31, 61, .08);
+      border-color: rgba(6, 31, 61, .24);
     }
 
     #contact::before {
@@ -5965,7 +5810,7 @@
     @media(max-width:1024px) {
       nav ul {
         top: 68px;
-        background: rgba(13, 58, 110, .96);
+        background: #061f3d;
         border-bottom: 1px solid var(--border);
       }
 
@@ -6849,6 +6694,157 @@
       border-color: rgba(0, 217, 255, 0.35);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 15px rgba(0, 217, 255, 0.15);
     }
+
+    .stamp-exhibit {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(76px, 9vw, 128px) 0;
+      color: #0d233a;
+      background: #f6f7fa;
+    }
+
+    .stamp-exhibit::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: '';
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(13, 35, 58, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13, 35, 58, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 15% 20%, rgba(13, 35, 58, 0.07), transparent 32%);
+      background-size: 32px 32px, 32px 32px, auto;
+    }
+
+    .stamp-exhibit--navy {
+      color: #fff;
+      background: #0d233a;
+    }
+
+    .stamp-exhibit--navy::before {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.09), transparent 34%);
+    }
+
+    .stamp-exhibit__sr-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .stamp-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-auto-rows: 48px;
+      grid-auto-flow: dense;
+      gap: clamp(12px, 1.6vw, 20px);
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 56px);
+      list-style: none;
+    }
+
+    .stamp-tile {
+      --stamp-offset: 0px;
+      grid-column: span 1;
+      grid-row: span 3;
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      margin: 0;
+      padding: clamp(6px, 0.8vw, 10px);
+      transform: translateY(var(--stamp-offset));
+      border: 1px solid rgba(13, 35, 58, 0.18);
+      background: #fff;
+      box-shadow: 0 14px 36px rgba(4, 17, 33, 0.16);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .stamp-tile:nth-child(4n + 2) {
+      --stamp-offset: 18px;
+    }
+
+    .stamp-tile:nth-child(4n + 4) {
+      --stamp-offset: 8px;
+    }
+
+    .stamp-tile--portrait {
+      grid-row: span 4;
+    }
+
+    .stamp-tile--wide {
+      grid-column: span 2;
+      grid-row: span 3;
+    }
+
+    .stamp-tile--seal {
+      grid-row: span 3;
+    }
+
+    .stamp-tile img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .stamp-tile:hover {
+      z-index: 2;
+      transform: translateY(calc(var(--stamp-offset) - 6px)) rotate(-1deg);
+      box-shadow: 0 20px 48px rgba(4, 17, 33, 0.24);
+    }
+
+    .stamp-exhibit--navy .stamp-tile {
+      border-color: rgba(13, 35, 58, 0.22);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 900px) {
+      .stamp-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: 46px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .stamp-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: clamp(38px, 11vw, 54px);
+        gap: 12px;
+      }
+
+      .stamp-tile:nth-child(4n + 2) {
+        --stamp-offset: 10px;
+      }
+
+      .stamp-tile:nth-child(4n + 4) {
+        --stamp-offset: 4px;
+      }
+
+    }
+
+    @media (max-width: 400px) {
+      .stamp-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stamp-tile {
+        transition: none;
+      }
+    }
   </style>
 </head>
 
@@ -6952,49 +6948,6 @@
 
     <div class="forest-divider"></div>
 
-    <!-- MOTION SHOWCASE -->
-    <section id="motion-reveal">
-      <span id="research-publications" class="section-anchor" aria-hidden="true"></span>
-      <div class="motion-container">
-        <video autoplay muted loop playsinline>
-          <source
-            src="https://player.vimeo.com/external/403463138.sd.mp4?s=919ef368a51480020473859666c823f669a7442a&profile_id=165&oauth2_token_id=57447761"
-            type="video/mp4">
-        </video>
-      </div>
-      <div class="motion-vignette"></div>
-      <div class="motion-grain"></div>
-      <div class="motion-content-wrap">
-        <div class="section-eyebrow"
-          style="color: var(--gold-lt); justify-content: center; margin-bottom: 40px; border: none; opacity: 0.72;">
-          Research Output</div>
-        <h2 class="motion-heading">Research<br><em>Publications</em></h2>
-        <p class="motion-tagline">Technical writing, project reports, and evidence-backed security analysis</p>
-        <div style="margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 14px;">
-          <a href="https://zenodo.org/records/21310377" target="_blank" rel="noopener noreferrer" style="color: var(--gold-lt); text-decoration: none;">
-            New paper: Transcendence: A Computational and Philosophical Framework for Recursive Epistemic Self-Improvement
-          </a>
-          <a href="https://orcid.org/my-orcid?orcid=0009-0009-1962-0377" target="_blank" rel="noopener noreferrer" style="color: var(--sky); text-decoration: none;">
-            ORCID: 0009-0009-1962-0377
-          </a>
-          <a href="https://explore.openaire.eu/my-orcid-links" target="_blank" rel="noopener noreferrer" style="color: var(--sky); text-decoration: none;">
-            OpenAIRE profile links
-          </a>
-          <a href="https://independent.academia.edu/TejaswanthSurisetty" target="_blank" rel="noopener noreferrer" style="color: var(--sky); text-decoration: none;">
-            Academia.edu profile
-          </a>
-        </div>
-        <div style="margin-top: 30px; display: flex; justify-content: center;">
-          <a href="publications.html" class="btn-prime" style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border-radius: 4px; box-shadow: var(--shadow-md); color: var(--sky-deep) !important; background: white !important; border-color: white !important;">
-            <span>Open Page</span>
-            <svg class="sparkle" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 14px; height: 14px; margin-left: 8px;">
-              <path d="M14.187 8.096L15 5.25L15.813 8.096C16.0231 8.83114 16.4171 9.50068 16.9613 10.0449C17.5056 10.5891 18.175 10.9832 18.9101 11.1933L21.75 12L18.9101 12.8067C18.175 13.0168 17.5056 13.4109 16.9613 13.9551C16.4171 14.4993 16.0231 15.1689 15.813 15.904L15 18.75L14.187 15.904C13.9769 15.1689 13.5829 14.4993 13.0387 13.9551C12.4944 13.4109 11.825 13.0168 11.0899 12.8067L8.25 12L11.0899 11.1933C11.825 10.9832 12.4944 10.5891 13.0387 10.0449C13.5829 9.50068 13.9769 8.83114 14.187 8.096Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- ACHIEVEMENTS SHOWCASE -->
     <section id="methodology">
       <div class="sec-wrap">
@@ -7054,53 +7007,67 @@
       </div>
     </section>
 
-    <!-- AFFILIATION -->
-    <section id="manifesto">
-      <div class="sec-wrap">
-        <div class="section-eyebrow rv">Affiliation</div>
-        <h2 class="section-title rv">AFFILIATION</h2>
-
-        <div class="manifesto-grid rv d2">
-          <a href="https://www.poetrysoup.com/poems_poets/poems_by_poet.aspx?ID=194817" target="_blank" rel="noopener noreferrer" class="manifesto-card card-ps">
-            <div class="manifesto-num">01.</div>
-            <div class="manifesto-head">PoetrySoup</div>
-            <div class="manifesto-body">Member of PoetrySoup.</div>
-          </a>
-
-          <a href="https://www.inaturalist.org/people/tejaswanthsurisetty" target="_blank" rel="noopener noreferrer" class="manifesto-card card-inat">
-            <div class="manifesto-num">02.</div>
-            <div class="manifesto-head">iNaturalist</div>
-            <div class="manifesto-body">Member in iNaturalist.</div>
-          </a>
-
-          <a href="https://www.myma.art/artwork/cmpuu7f6p000lad2i7fbufalh" target="_blank" rel="noopener noreferrer" class="manifesto-card card-myma">
-            <div class="manifesto-num">03.</div>
-            <div class="manifesto-head">Myma</div>
-            <div class="manifesto-body">Visual Artist.</div>
-          </a>
-
-          <a href="https://loopgarden.io/the-study/" target="_blank" rel="noopener noreferrer" class="manifesto-card card-loop">
-            <div class="manifesto-num">04.</div>
-            <div class="manifesto-head">loopgarden</div>
-            <div class="manifesto-body">Music Artist - loopgarden.</div>
-          </a>
+    <!-- EDITORIAL QUOTE -->
+    <section id="editorial" class="rv" aria-label="Editorial quote">
+      <div class="editorial-graphic" aria-hidden="true"></div>
+      <div class="editorial-wrap">
+        <div class="editorial-quote-panel">
+          <p class="editorial-quote-text">"You cannot change fate. However, you can rise to meet it, if you so choose."</p>
         </div>
       </div>
     </section>
 
-    <!-- EDITORIAL QUOTE -->
-    <section id="editorial" class="rv">
-      <div class="editorial-graphic" aria-hidden="true"></div>
-      <div class="editorial-wrap">
-        <div class="editorial-copy">
-          <div class="section-eyebrow">Perspective</div>
-          <h2 class="editorial-title">Eyes<br>Unclouded</h2>
-          <p class="editorial-sub">To see with eyes unclouded by hate.</p>
+    <!-- RESEARCH PUBLICATIONS FEATURE -->
+    <section id="research-publications-feature" aria-label="Research Publications">
+      <div class="research-publications">
+        <header class="research-publications__header">
+          <p class="research-publications__eyebrow">Research output / Open access</p>
+          <div class="research-publications__intro">
+            <h2>Research<br><span>Publications</span></h2>
+            <p>Technical papers and evidence-backed analysis on security, intelligent systems, and emerging technology.</p>
+          </div>
+        </header>
+
+        <div class="research-publications__papers" aria-label="Selected publications">
+          <article class="research-publications__paper research-publications__paper--featured">
+            <p class="research-publications__source">Zenodo</p>
+            <h3>Transcendence: A Computational and Philosophical Framework for Recursive Epistemic Self-Improvement</h3>
+            <a href="https://zenodo.org/records/21310377" target="_blank" rel="noopener noreferrer">
+              Read paper <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          <article class="research-publications__paper">
+            <p class="research-publications__source">Academia.edu</p>
+            <h3>PIRIA: A Physics-Inspired Relational Intelligence Architecture for Trust-Bounded Cognitive Graph Systems</h3>
+            <a href="https://www.academia.edu/170349228/PIRIA_A_Physics_Inspired_Relational_Intelligence_Architecture_for_Trust_Bounded_Cognitive_Graph_Systems" target="_blank" rel="noopener noreferrer">
+              Read paper <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          <article class="research-publications__paper">
+            <p class="research-publications__source">Zenodo</p>
+            <h3>Cognitive Architecture for Emergent Artificial Intelligence through Entropy-Guided Self-Optimization</h3>
+            <a href="https://zenodo.org/records/21282376" target="_blank" rel="noopener noreferrer">
+              Read paper <span aria-hidden="true">↗</span>
+            </a>
+          </article>
         </div>
-        <div class="editorial-quote-panel">
-          <p class="editorial-quote-text">"You cannot change fate. However, you can rise to meet it, if you so choose."</p>
-          <span class="quote-author">- Ashitaka</span>
-        </div>
+
+        <footer class="research-publications__footer">
+          <nav class="research-publications__profiles" aria-label="Research profiles">
+            <a href="https://orcid.org/my-orcid?orcid=0009-0009-1962-0377" target="_blank" rel="noopener noreferrer">
+              ORCID <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://explore.openaire.eu/my-orcid-links" target="_blank" rel="noopener noreferrer">
+              OpenAIRE <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://independent.academia.edu/TejaswanthSurisetty" target="_blank" rel="noopener noreferrer">
+              Academia.edu <span aria-hidden="true">↗</span>
+            </a>
+          </nav>
+          <a class="research-publications__archive" href="publications.html">
+            Full publication directory <span aria-hidden="true">→</span>
+          </a>
+        </footer>
       </div>
     </section>
 
@@ -7141,11 +7108,11 @@
               tamper-evident logs, deterministic replay, and clean operator-facing signals.</p>
             <div class="lab-stats">
               <div class="ls-card" style="border-bottom: 3px solid var(--rust);">
-                <span class="ls-n" style="color: var(--rust);">15+</span>
+                <span class="ls-n" style="color: #000;">15+</span>
                 <span class="ls-l">Microservices</span>
               </div>
               <div class="ls-card" style="border-bottom: 3px solid var(--rust);">
-                <span class="ls-n" style="color: var(--rust);">45ms</span>
+                <span class="ls-n" style="color: #000;">45ms</span>
                 <span class="ls-l">Graph Latency</span>
               </div>
             </div>
@@ -7158,59 +7125,9 @@
     <section id="projects">
       <div class="sec-wrap">
         <div class="section-eyebrow rv">Projects</div>
-        <h2 class="section-title rv"><span class="out">What</span><br>I <em>Build</em></h2>
+        <h2 class="section-title rv"><span class="out">What</span><br>I <em>Built</em></h2>
 
-        <div class="hover-members rv d1" data-idle-text="MY WORK" aria-label="Project hover showcase">
-          <div class="hover-members-bg" aria-hidden="true">
-            <span class="hover-members-label">MY WORK</span>
-          </div>
-          <div class="hover-members-row">
-            <a class="work-card" href="https://hollow-purple-iota.vercel.app/" target="_blank" rel="noopener noreferrer" data-work-name="Hollow Purple" data-work-role="Cloud IAM Detection">
-              <img src="./assets/HOLLOWPURPLE.PNG" alt="Hollow Purple project preview" loading="lazy">
-              <span class="work-card-title">Hollow Purple</span>
-            </a>
-            <a class="work-card" href="hakari.html" data-work-name="HAKARI" data-work-role="AI Research Engine">
-              <img src="./assets/HAKARI.PNG" alt="HAKARI project preview" loading="lazy">
-              <span class="work-card-title">HAKARI</span>
-            </a>
-            <a class="work-card" href="iot_sentinal.html" data-work-name="IOT Sentinel" data-work-role="Network Security Scanner">
-              <img src="./assets/IOT_SENTINAL.PNG" alt="IOT Sentinel project preview" loading="lazy">
-              <span class="work-card-title">IOT Sentinel</span>
-            </a>
-            <a class="work-card" href="clu.html" data-work-name="CLU" data-work-role="Legal AI Analyzer">
-              <img src="./assets/CLU.PNG" alt="CLU project preview" loading="lazy">
-              <span class="work-card-title">CLU</span>
-            </a>
-            <a class="work-card" href="piria.html" data-work-name="PIRIA" data-work-role="Relational Intelligence Runtime">
-              <img src="./assets/PIRIA.PNG" alt="PIRIA project preview" loading="lazy">
-              <span class="work-card-title">PIRIA</span>
-            </a>
-            <a class="work-card" href="mumcare.html" data-work-name="Mumcare AI" data-work-role="Health AI Decision Engine">
-              <img src="./assets/MUMCARE_AI.PNG" alt="Mumcare AI project preview" loading="lazy">
-              <span class="work-card-title">Mumcare AI</span>
-            </a>
-            <a class="work-card" href="omega.html" data-work-name="OMEGA" data-work-role="Cognitive Architecture">
-              <img src="./assets/omega.png" alt="OMEGA project preview" loading="lazy">
-              <span class="work-card-title">OMEGA</span>
-            </a>
-            <a class="work-card" href="geofusion.html" data-work-name="GEOFUSION" data-work-role="Geospatial Analysis">
-              <img src="./assets/geofusion.png" alt="GEOFUSION project preview" loading="lazy">
-              <span class="work-card-title">GEOFUSION</span>
-            </a>
-            <a class="work-card" href="void.html" data-work-name="VOID" data-work-role="Cognitive Engine">
-              <img src="./assets/void.png" alt="VOID project preview" loading="lazy">
-              <span class="work-card-title">VOID</span>
-            </a>
-            <a class="work-card" href="https://dragonic-bloodlines.vercel.app/" target="_blank" rel="noopener noreferrer" data-work-name="Dragonic Bloodlines" data-work-role="Game">
-              <img src="./assets/Dragonic_bloodlines.png" alt="Dragonic Bloodlines project preview" loading="lazy">
-              <span class="work-card-title">Dragonic Bloodlines</span>
-            </a>
-          </div>
-          <div class="hover-members-detail hover-members-idle" aria-live="polite">
-            <span class="hover-members-name">Hover to reveal</span>
-            <span class="hover-members-role"></span>
-          </div>
-        </div>
+        <div id="project-showcase-app" class="rv d1"></div>
 
         <div class="feat-proj sec rv" onclick="location.href='hollowpurple.html'">
           <div class="fp-accent"></div>
@@ -7413,6 +7330,12 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- RESEARCH PUBLICATIONS -->
+    <section id="motion-reveal">
+      <span id="research-publications" class="section-anchor" aria-hidden="true"></span>
+      <div id="research-publications-app"></div>
     </section>
 
     <!-- EXPERIENCE HIGHLIGHTS -->
@@ -8272,6 +8195,9 @@
         <h2 class="section-title rv">Verified<br><em>Skills</em></h2>
         <div class="cert-showcase-wrap">
           <div class="cert-showcase" aria-hidden="false">
+            <a href="#" class="cert-thumb-link"><img class="cert-thumb cert-showcase-thumb" src="./assets/ROCm%20Profilling%20on%20the%20RDNA%20Architecture.png" data-full="./assets/ROCm%20Profilling%20on%20the%20RDNA%20Architecture.png" alt="AMD AI Academy ROCm Profiling on the RDNA Architecture certificate" loading="lazy" decoding="async"></a>
+            <a href="#" class="cert-thumb-link"><img class="cert-thumb cert-showcase-thumb" src="./assets/Economics101%20Hillsdale%20Collage.png" data-full="./assets/Economics101%20Hillsdale%20Collage.png" alt="Hillsdale College Economics 101 certificate" loading="lazy" decoding="async"></a>
+            <a href="#" class="cert-thumb-link"><img class="cert-thumb cert-showcase-thumb" src="./assets/Inbound%20Sales%20Certified.png" data-full="./assets/Inbound%20Sales%20Certified.png" alt="HubSpot Academy Inbound Sales Certified certificate" loading="lazy" decoding="async"></a>
             <a href="#" class="cert-thumb-link"><img class="cert-thumb cert-showcase-thumb" src="./assets/THE%20CLOUD%20HUNTING%20GAMES.png" data-full="./assets/THE%20CLOUD%20HUNTING%20GAMES.png" alt="Cloud Hunting Games" loading="lazy" decoding="async"></a>
             <a href="#" class="cert-thumb-link"><img class="cert-thumb cert-showcase-thumb" src="./assets/Ultimate%20cloud%20security%20Challenge.png" data-full="./assets/Ultimate%20cloud%20security%20Challenge.png" alt="Cloud Security Championship" loading="lazy" decoding="async"></a>
             <a href="#" class="cert-thumb-link"><img class="cert-thumb cert-showcase-thumb" src="./assets/THE%20BIG%20IAM.png" data-full="./assets/THE%20BIG%20IAM.png" alt="BigIAM Challenge" loading="lazy" decoding="async"></a>
@@ -8306,6 +8232,27 @@
             <div class="cert-issuer">Anthropic</div>
             <div class="cert-name">Model Context Protocol: Advanced Topics</div>
             <div class="cert-date">Issued Apr 2026 · Credential ID 52fh992occqb</div>
+          </div>
+          <div class="cert-card rv d2">
+            <div class="cert-new">New</div>
+            <div class="cert-bar"></div>
+            <div class="cert-issuer">AMD AI Academy</div>
+            <div class="cert-name">ROCm Profiling on the RDNA Architecture</div>
+            <div class="cert-date">Issued Nov 14, 2026</div>
+          </div>
+          <div class="cert-card rv d3">
+            <div class="cert-new">New</div>
+            <div class="cert-bar"></div>
+            <div class="cert-issuer">Hillsdale College</div>
+            <div class="cert-name">Economics 101: The Principles of Free Market Economics</div>
+            <div class="cert-date">Completed Oct 11, 2026 · 9.5 instruction hours</div>
+          </div>
+          <div class="cert-card rv d4">
+            <div class="cert-new">New</div>
+            <div class="cert-bar"></div>
+            <div class="cert-issuer">HubSpot Academy</div>
+            <div class="cert-name">Inbound Sales Certified</div>
+            <div class="cert-date">Valid Nov 2026 – Dec 2028 · Code f0a64cf5837548069df1e7b5bdcf79a5</div>
           </div>
           <div class="cert-card rv d2">
             <div class="cert-bar"></div>
@@ -8407,6 +8354,27 @@
             target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:none;">LinkedIn
             Certifications ↗</a></p>
       </div>
+    </section>
+
+    <!-- SECOND POSTAGE STAMP COLLECTION -->
+    <section id="stamp-collection" class="stamp-exhibit" aria-labelledby="stamp-collection-title">
+      <h2 class="stamp-exhibit__sr-title" id="stamp-collection-title">Stamp collection: Postmarks from afar</h2>
+      <ul class="stamp-grid" aria-label="Second stamp collection">
+        <li class="stamp-tile stamp-tile--portrait"><img src="./assets/stamps/brazil-blue-bird.webp" alt="Blue bird stamp from Brazil" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--portrait"><img src="./assets/stamps/paris-eiffel.webp" alt="Paris Eiffel Tower stamp" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--portrait"><img src="./assets/stamps/japanese-ink-figure.webp" alt="Japanese blue-and-black illustrated stamp" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--portrait"><img src="./assets/stamps/white-lily.webp" alt="White lily botanical stamp" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--wide"><img src="./assets/stamps/great-wave.webp" alt="Japanese Great Wave stamp" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--portrait"><img src="./assets/stamps/japanese-shrine.webp" alt="Japanese shrine stamp" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--portrait"><img src="./assets/stamps/japanese-waterfront.webp" alt="Japanese waterfront stamp" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--wide"><img src="./assets/stamps/greenland-whale.webp" alt="Greenland whale stamp" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--portrait"><img src="./assets/stamps/desert-floral.webp" alt="Desert flower stamp" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--portrait"><img src="./assets/stamps/denmark-sailing-ship.webp" alt="Danish sailing ship stamp" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--wide"><img src="./assets/stamps/mozambique-butterfly.webp" alt="Butterfly stamp from Mozambique" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--portrait"><img src="./assets/stamps/starry-night.webp" alt="Starry Night inspired stamp" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--portrait"><img src="./assets/stamps/blue-rose.webp" alt="Blue rose stamp artwork" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--portrait"><img src="./assets/stamps/japanese-floral-fuji.webp" alt="Japanese Mount Fuji and flowers stamp" loading="lazy" decoding="async"></li>
+      </ul>
     </section>
 
     <!-- EDUCATION -->
@@ -8848,6 +8816,62 @@
       </div>
     </section>
 
+    <!-- AFFILIATION -->
+    <section id="manifesto">
+      <div class="sec-wrap">
+        <div class="section-eyebrow rv">Affiliation</div>
+        <h2 class="section-title rv">AFFILIATION</h2>
+
+        <div class="manifesto-grid rv d2">
+          <a href="https://www.poetrysoup.com/poems_poets/poems_by_poet.aspx?ID=194817" target="_blank" rel="noopener noreferrer" class="manifesto-card card-ps">
+            <div class="manifesto-num">01.</div>
+            <div class="manifesto-head">PoetrySoup</div>
+            <div class="manifesto-body">Member of PoetrySoup.</div>
+          </a>
+
+          <a href="https://www.inaturalist.org/people/tejaswanthsurisetty" target="_blank" rel="noopener noreferrer" class="manifesto-card card-inat">
+            <div class="manifesto-num">02.</div>
+            <div class="manifesto-head">iNaturalist</div>
+            <div class="manifesto-body">Member in iNaturalist.</div>
+          </a>
+
+          <a href="https://www.myma.art/artwork/cmpuu7f6p000lad2i7fbufalh" target="_blank" rel="noopener noreferrer" class="manifesto-card card-myma">
+            <div class="manifesto-num">03.</div>
+            <div class="manifesto-head">Myma</div>
+            <div class="manifesto-body">Visual Artist.</div>
+          </a>
+
+          <a href="https://loopgarden.io/the-study/" target="_blank" rel="noopener noreferrer" class="manifesto-card card-loop">
+            <div class="manifesto-num">04.</div>
+            <div class="manifesto-head">loopgarden</div>
+            <div class="manifesto-body">Music Artist - loopgarden.</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSTAGE STAMP COLLECTION -->
+    <section id="stamp-archive" class="stamp-exhibit stamp-exhibit--navy" aria-labelledby="stamp-archive-title">
+      <h2 class="stamp-exhibit__sr-title" id="stamp-archive-title">Stamp collection: Worlds in Miniature</h2>
+      <ul class="stamp-grid" aria-label="First stamp collection">
+        <li class="stamp-tile stamp-tile--portrait"><img src="./assets/stamps/floral-bookmark.webp" alt="Long blue floral stamp artwork" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--wide"><img src="./assets/stamps/ocean-blvd.webp" alt="Ocean Boulevard coastal stamp artwork" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--wide"><img src="./assets/stamps/california-ocean-blvd.webp" alt="California Ocean Boulevard stamp artwork" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--portrait"><img src="./assets/stamps/austrian-iris.webp" alt="Blue iris stamp from Austria" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--wide"><img src="./assets/stamps/norwegian-fish.webp" alt="Engraved fish stamp from Norway" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--seal"><img src="./assets/stamps/compass-seal.webp" alt="Navy compass rose seal" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--seal"><img src="./assets/stamps/rome-seal.webp" alt="Round Rome and Colosseum stamp design" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--portrait"><img src="./assets/stamps/blue-floral-bookmark.webp" alt="Vertical blue floral stamp artwork" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--wide"><img src="./assets/stamps/botanical-butterfly.webp" alt="Botanical butterfly stamp artwork" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--portrait"><img src="./assets/stamps/capri-landscape.webp" alt="Capri coastal landscape stamp" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--wide"><img src="./assets/stamps/antarctic-orca.webp" alt="Orca stamp from the French Antarctic Territories" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--seal"><img src="./assets/stamps/anchor-seal.webp" alt="Navy anchor seal" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--seal"><img src="./assets/stamps/maldives-seal.webp" alt="Round Maldives floral seal" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--seal"><img src="./assets/stamps/botanical-wax-seal.webp" alt="Light blue botanical wax seal" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--portrait"><img src="./assets/stamps/japanese-mount-fuji.webp" alt="Japanese Mount Fuji stamp design" loading="lazy" decoding="async"></li>
+        <li class="stamp-tile stamp-tile--wide"><img src="./assets/stamps/whale-shark-japan.webp" alt="Colorful Japanese whale shark stamp" loading="lazy" decoding="async"></li>
+      </ul>
+    </section>
 
     <style>
       .gallery-stage{width:100%;height:340px;perspective:1200px;display:flex;align-items:center;justify-content:center;cursor:grab;-webkit-user-select:none;-moz-user-select:none;user-select:none;}
@@ -9577,10 +9601,9 @@
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/moussamamadou/juliencalot-public@1ff4fde4ddab8d19b7758497ab700e3dac25e99f/managers.js">
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/moussamamadou/juliencalot-public@1ff4fde4ddab8d19b7758497ab700e3dac25e99f/vendor.js">
   <script type="module" src="https://cdn.jsdelivr.net/gh/moussamamadou/juliencalot-public@1ff4fde4ddab8d19b7758497ab700e3dac25e99f/main.js"></script>
+  <script type="module" src="/src/main.js"></script>
 </body>
 
 </html>
-
-
 
 
